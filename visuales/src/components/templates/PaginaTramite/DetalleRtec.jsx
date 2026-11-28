@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ClipboardList, Download, Info, MapPinned, Percent } from "lucide-react";
+import { ChevronDown, ClipboardList, Download, Info, MapPinned, Percent } from "lucide-react";
 import { contacto } from "../../../data/contacto";
 
 /*
@@ -21,10 +21,8 @@ function PanelRequisitos({ rtec }) {
           <li key={texto}>
             <span className="tr-req-num">{i + 1}</span>
             <div className="rtec-lista-cuerpo">
-              <p>
-                {texto}
-                {soloAjena && <span className="rtec-etiqueta">Solo carta ajena</span>}
-              </p>
+              {soloAjena && <span className="rtec-etiqueta">Solo carta ajena</span>}
+              <p>{texto}</p>
               {detalle && (
                 <ul className="rtec-sublista">
                   {detalle.map((documento) => (
@@ -32,13 +30,15 @@ function PanelRequisitos({ rtec }) {
                   ))}
                 </ul>
               )}
-              {formato && (
-                <a href={formato} download className="rtec-formato">
-                  <Download size={16} aria-hidden="true" />
-                  Formato en blanco (PDF)
-                </a>
-              )}
             </div>
+            {formato && (
+              <a href={formato} download className="rtec-formato">
+                <Download size={16} aria-hidden="true" />
+                <span>
+                  Formato PDF<span className="sr-only">: {texto}</span>
+                </span>
+              </a>
+            )}
           </li>
         ))}
       </ol>
@@ -48,21 +48,27 @@ function PanelRequisitos({ rtec }) {
         <p>{notaCuotas}</p>
       </div>
 
-      <h3 className="rtec-subtitulo">Formatos en blanco (PDF)</h3>
       <p className="rtec-presencial">
-        Descarga e imprime el formato, llénalo y entrégalo en las oficinas del Colegio: {contacto.direccion.completa} El trámite es
+        Descarga e imprime los formatos, llénalos y entrégalos en las oficinas del Colegio: {contacto.direccion.completa} El trámite es
         100 % presencial.
       </p>
-      <ul className="rtec-formatos">
-        {formatos.map(({ titulo, ruta }) => (
-          <li key={ruta}>
-            <a href={ruta} download>
-              <Download size={18} aria-hidden="true" />
-              <span>{titulo}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <details className="rtec-formatos-caja">
+        <summary>
+          <Download size={20} aria-hidden="true" />
+          <span>Ver los {formatos.length} formatos en blanco (PDF)</span>
+          <ChevronDown className="rtec-formatos-flecha" size={20} aria-hidden="true" />
+        </summary>
+        <ul className="rtec-formatos">
+          {formatos.map(({ titulo, ruta }) => (
+            <li key={ruta}>
+              <a href={ruta} download>
+                <Download size={18} aria-hidden="true" />
+                <span>{titulo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </>
   );
 }
@@ -105,33 +111,56 @@ function PanelAranceles({ aranceles }) {
   );
 }
 
+function TablaRegiones({ regiones, continua }) {
+  const primera = regiones[0].region;
+  const ultima = regiones.at(-1).region;
+
+  return (
+    <div className={`rtec-tabla-caja${continua ? " rtec-tabla-caja--continua" : ""}`}>
+      <table className={`rtec-tabla rtec-tabla--regiones${continua ? " rtec-tabla--continua" : ""}`}>
+        <caption className="sr-only">
+          Días de supervisión y costo diario de viáticos, regiones {primera} a {ultima}
+        </caption>
+        <colgroup>
+          <col className="rtec-col-region" />
+          <col className="rtec-col-zona" />
+          <col className="rtec-col-dias" />
+          <col className="rtec-col-costo" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Región</th>
+            <th scope="col">Zona</th>
+            <th scope="col">Días</th>
+            <th scope="col">Costo diario</th>
+          </tr>
+        </thead>
+        <tbody>
+          {regiones.map(({ region, nombre, dias, costo }) => (
+            <tr key={region}>
+              <th scope="row">{region}</th>
+              <td>{nombre}</td>
+              <td>{dias}</td>
+              <td>{costo}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// En escritorio las 15 regiones van en dos tablas lado a lado (I-VIII y IX-XV);
+// en celular se apilan y se ven como una sola tabla (la segunda oculta su encabezado).
 function PanelViaticos({ viaticos }) {
+  const mitad = Math.ceil(viaticos.regiones.length / 2);
+
   return (
     <>
       <p className="rtec-intro">{viaticos.intro}</p>
-
-      <div className="rtec-tabla-caja">
-        <table className="rtec-tabla rtec-tabla--regiones">
-          <caption className="sr-only">Días de supervisión y costo diario de viáticos por región</caption>
-          <thead>
-            <tr>
-              <th scope="col">Región</th>
-              <th scope="col">Zona</th>
-              <th scope="col">Días</th>
-              <th scope="col">Costo por día</th>
-            </tr>
-          </thead>
-          <tbody>
-            {viaticos.regiones.map(({ region, nombre, dias, costo }) => (
-              <tr key={region}>
-                <th scope="row">{region}</th>
-                <td>{nombre}</td>
-                <td>{dias}</td>
-                <td>{costo}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="rtec-tablas-doble">
+        <TablaRegiones regiones={viaticos.regiones.slice(0, mitad)} />
+        <TablaRegiones regiones={viaticos.regiones.slice(mitad)} continua />
       </div>
     </>
   );

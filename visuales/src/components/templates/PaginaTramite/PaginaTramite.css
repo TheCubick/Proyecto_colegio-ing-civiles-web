@@ -607,20 +607,12 @@
   line-height: 1.7;
 }
 
-.rtec-subtitulo {
-  margin: var(--esp-6) 0 var(--esp-2);
-  color: var(--tr-dark);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 800;
-}
-
 .rtec-presencial {
   margin: 0 0 var(--esp-4);
   line-height: 1.7;
 }
 
-/* ---------- Checklist ---------- */
+/* ---------- Checklist (compacto): número | texto | formato PDF ---------- */
 .rtec-lista {
   display: grid;
   margin: 0;
@@ -629,34 +621,40 @@
 }
 
 .rtec-lista > li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--esp-3);
-  padding: var(--esp-3) 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--esp-1) var(--esp-3);
+  padding: var(--esp-2) 0;
   border-bottom: 1px solid var(--color-borde);
+}
+
+.rtec-lista > li:last-child {
+  border-bottom: 0;
 }
 
 .rtec-lista-cuerpo {
   display: grid;
-  flex: 1;
-  gap: var(--esp-2);
+  gap: var(--esp-1);
+  justify-items: start;
   min-width: 0;
 }
 
 .rtec-lista-cuerpo p {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
+  justify-self: stretch;
 }
 
+/* «Solo carta ajena»: etiqueta pequeña con contorno, sobre el texto (no compite con él) */
 .rtec-etiqueta {
   display: inline-block;
-  margin-left: var(--esp-2);
-  padding: 2px 10px;
+  padding: 0 10px;
+  border: 1px solid var(--tr-red);
   border-radius: 999px;
-  background: var(--tr-red);
-  color: #fff;
+  color: var(--tr-red);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.5;
@@ -665,22 +663,24 @@
 
 .rtec-sublista {
   display: grid;
-  gap: 6px;
+  gap: 2px;
   margin: 0;
   padding-left: 1.2em;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.45;
+  justify-self: stretch;
 }
 
 .rtec-formato {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
   gap: 6px;
-  min-height: 44px;
+  min-height: 40px;
   color: var(--tr-red);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -776,28 +776,78 @@
   }
 }
 
-/* ---------- Formatos en blanco ---------- */
+/* ---------- Formatos en blanco (bloque plegable) ---------- */
+.rtec-formatos-caja {
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  background: var(--color-blanco);
+}
+
+.rtec-formatos-caja summary {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 56px;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: 14px;
+  color: var(--tr-dark);
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rtec-formatos-caja summary::-webkit-details-marker {
+  display: none;
+}
+
+.rtec-formatos-caja summary > svg:first-child {
+  flex-shrink: 0;
+  color: var(--tr-red);
+}
+
+.rtec-formatos-caja summary > span {
+  flex: 1;
+}
+
+.rtec-formatos-caja summary:hover {
+  background: var(--color-rojo-tenue);
+  color: var(--tr-red-dark);
+}
+
+.rtec-formatos-flecha {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.rtec-formatos-caja[open] .rtec-formatos-flecha {
+  transform: rotate(180deg);
+}
+
 .rtec-formatos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--esp-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-2);
   margin: 0;
-  padding: 0;
+  padding: var(--esp-2) var(--esp-4) var(--esp-4);
   list-style: none;
 }
 
 .rtec-formatos a {
   display: flex;
   align-items: center;
-  gap: var(--esp-3);
-  min-height: 56px;
-  padding: var(--esp-3) var(--esp-4);
+  gap: var(--esp-2);
+  height: 100%;
+  min-height: 52px;
+  padding: var(--esp-2) var(--esp-3);
   border: 1px solid var(--color-borde);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--color-blanco);
   color: var(--tr-dark);
+  font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
+  text-align: left;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -812,19 +862,143 @@
   color: var(--tr-red-dark);
 }
 
+/* ---------- Viáticos: dos tablas lado a lado en escritorio ---------- */
+.rtec-tablas-doble {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.rtec-tabla--regiones {
+  table-layout: fixed;
+}
+
+.rtec-col-region {
+  width: 22%;
+}
+
+.rtec-col-dias {
+  width: 13%;
+}
+
+.rtec-col-costo {
+  width: 24%;
+}
+
+/* Celular: las dos tablas se pegan y parecen una sola (el encabezado de la 2.ª queda solo para lectores de pantalla) */
+.rtec-tabla-caja:not(.rtec-tabla-caja--continua) {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-bottom: 0;
+}
+
+.rtec-tabla-caja--continua {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.rtec-tabla:not(.rtec-tabla--continua) tbody tr:last-child th,
+.rtec-tabla:not(.rtec-tabla--continua) tbody tr:last-child td {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.rtec-tabla--continua thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 900px) {
+  .rtec-tablas-doble {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-4);
+    align-items: start;
+  }
+
+  .rtec-tabla-caja:not(.rtec-tabla-caja--continua),
+  .rtec-tabla-caja--continua {
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+  }
+
+  .rtec-tabla:not(.rtec-tabla--continua) tbody tr:last-child th,
+  .rtec-tabla:not(.rtec-tabla--continua) tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rtec-tabla--continua thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .rtec-tabla--regiones th,
+  .rtec-tabla--regiones td {
+    padding: 10px 12px;
+  }
+
+  .rtec-col-region {
+    width: 17%;
+  }
+
+  .rtec-col-costo {
+    width: 27%;
+  }
+}
+
+/* Celular: menos relleno lateral en la tabla para que «Región» y «Costo por día» no se encimen */
+@media (max-width: 899px) {
+  .rtec-tabla--regiones th,
+  .rtec-tabla--regiones td {
+    padding: 10px 8px;
+  }
+
+  .rtec-tabla--regiones th:first-child,
+  .rtec-tabla--regiones td:first-child {
+    padding-left: 12px;
+  }
+
+  .rtec-tabla--regiones th:last-child,
+  .rtec-tabla--regiones td:last-child {
+    padding-right: 12px;
+  }
+}
+
 @media (max-width: 860px) {
   .rtec-tabs {
     grid-template-columns: 1fr;
+  }
+
+  .rtec-formatos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celular: el formato PDF baja bajo el texto y el checklist queda en una sola columna */
+@media (max-width: 560px) {
+  .rtec-lista > li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rtec-formato {
+    grid-column: 2;
+    min-height: 44px;
+  }
+
+  .rtec-formatos {
+    grid-template-columns: 1fr;
+    padding-right: var(--esp-3);
+    padding-left: var(--esp-3);
   }
 }
 
 @media (max-width: 768px) {
   .rtec-seccion {
     padding: 3rem 0;
-  }
-
-  .rtec-formatos {
-    grid-template-columns: 1fr;
   }
 
   .rtec-tabla th,

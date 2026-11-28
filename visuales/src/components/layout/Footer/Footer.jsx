@@ -16,6 +16,13 @@ import "./Footer.css";
 
 const anioActual = new Date().getFullYear();
 
+// 4 teléfonos en cuadrícula de 2 × 2 y, debajo, Oficina y Contabilidad como filas del mismo ancho.
+const telefonosGenerales = contacto.telefonos.filter((telefono) => telefono !== contacto.telefonoOficina);
+const telefonosConEtiqueta = [
+  { etiqueta: "Oficina", numero: contacto.telefonoOficina },
+  { etiqueta: "Contabilidad", numero: contacto.whatsappContabilidad },
+];
+
 const redes = [
   { href: contacto.redes.facebook, etiqueta: "Facebook del Colegio", icono: <IconoFacebook /> },
   { href: contacto.redes.instagram, etiqueta: "Instagram del Colegio", icono: <IconoInstagram /> },
@@ -85,20 +92,22 @@ export default function Footer() {
                 <div>
                   <span className="cic-footer-etiqueta">Teléfonos</span>
                   <ul className="cic-footer-phones">
-                    {contacto.telefonos.map((telefono) => (
+                    {telefonosGenerales.map((telefono) => (
                       <li key={telefono}>
                         <a href={enlaceTelefono(telefono)} className="cic-footer-phone">
                           {telefono}
                         </a>
                       </li>
                     ))}
-                    <li className="cic-footer-phones-ancho">
-                      <a href={enlaceTelefono(contacto.whatsappContabilidad)} className="cic-footer-phone">
-                        <Phone size={16} aria-hidden="true" />
-                        Contabilidad
-                        <span>{contacto.whatsappContabilidad}</span>
-                      </a>
-                    </li>
+                    {telefonosConEtiqueta.map(({ etiqueta, numero }) => (
+                      <li key={etiqueta} className="cic-footer-phones-ancho">
+                        <a href={enlaceTelefono(numero)} className="cic-footer-phone">
+                          <Phone size={16} aria-hidden="true" />
+                          {etiqueta}
+                          <span>{numero}</span>
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </li>

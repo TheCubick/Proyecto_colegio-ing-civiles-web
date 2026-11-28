@@ -56,7 +56,7 @@ export const checklistRtec = [
       "Currículum membretado actualizado.",
       "Constancia de situación fiscal actualizada.",
       "Comprobante de domicilio fiscal actualizado.",
-      "Copia a color legible de la constancia de registro de contratista ante la (SA y BG), último inmediato.",
+      "Copia a color legible de la constancia de registro de contratista ante la (SABG), último inmediato.",
       "Copia de acta constitutiva y sus modificaciones.",
       "Copia de acta de nacimiento para persona física.",
       "Copia de identificación oficial del representante legal, en hoja membretada.",

@@ -437,6 +437,17 @@ html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(.cs-
   word-break: normal;
 }
 
+/* Columnas angostas con texto justificado (las 3 tarjetas de «¿Cómo contratar…?» y el checklist de la
+   carta RTEC): ahí sí se permite partir con guion para que no se abran huecos entre palabras.
+   Necesita lang="es" en <html> (ya está). El límite evita cortes feos: palabras de 7+ letras y
+   mínimo 3 letras a cada lado del guion. Mayor especificidad que el bloque de arriba. */
+html body main :is(.td-paso-tarjeta p, .rtec-lista-cuerpo p, .rtec-sublista li) {
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+  hyphenate-limit-chars: 7 3 3;
+  overflow-wrap: break-word;
+}
+
 /* Excepciones: estados vacíos, errores y pies de foto, centrados */
 html body main :is(.asm-vacio, .cc-cursos-vacio, .ne-page, .estado-error) :is(p, li),
 html body main figcaption {

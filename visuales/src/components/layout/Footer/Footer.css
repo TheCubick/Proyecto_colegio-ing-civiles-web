@@ -435,9 +435,14 @@ body .cic-footer .cic-footer-text {
   min-height: 44px;
 }
 
-/* Botón «Contabilidad»: ocupa la fila completa, con ícono de llamada y el número a la derecha */
+/* Filas «Oficina» y «Contabilidad»: mismo ancho, ícono de llamada a la izquierda y número alineado a la derecha */
 .cic-footer-contact .cic-footer-phones .cic-footer-phones-ancho {
   grid-column: 1 / -1;
+}
+
+.cic-footer-phones-ancho .cic-footer-phone {
+  display: flex;
+  width: 100%;
 }
 
 .cic-footer-phone svg {
@@ -447,9 +452,8 @@ body .cic-footer .cic-footer-text {
 }
 
 .cic-footer-phone span {
-  margin-left: 10px;
-  padding-left: 10px;
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  margin-left: auto;
+  padding-left: 16px;
 }
 
 /* Enlaces de navegación: siempre a la izquierda (justificados abrían huecos entre palabras) */

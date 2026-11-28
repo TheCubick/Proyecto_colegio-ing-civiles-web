@@ -14,6 +14,8 @@ export const NOMBRE_COLEGIO = "Colegio de Ingenieros Civiles de Tuxtla Gutiérre
 export const SIGLAS = "CICTGZ";
 export const LOGO = "/img/logos/logo-colegio.png";
 
+const TELEFONO_OFICINA = "961-116-2406";
+
 export const contacto = {
   direccion: {
     corta: "Calle 11ª Ote. Sur 1056, Col. Maldonado",
@@ -24,7 +26,9 @@ export const contacto = {
     "https://www.google.com/maps/place/Colegio+de+Ingenieros+Civiles+De+Tuxtla+Gutierrez+A.C./@16.7441016,-93.1082779,19.99z/data=!4m6!3m5!1s0x85ecd8a3b3b8a423:0xf059605d90c93d2d!8m2!3d16.7439165!4d-93.1086248!16s%2Fg%2F11cp762rvb?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D",
 
   // El primero es el principal (se muestra en el menú del celular).
-  telefonos: ["961-612-5541", "961-119-0009", "961-114-1636", "961-130-3088", "961-116-2406"],
+  telefonos: ["961-612-5541", "961-119-0009", "961-114-1636", "961-130-3088", TELEFONO_OFICINA],
+  // Teléfono de oficina (membrete 2026): el pie lo muestra aparte, con su etiqueta.
+  telefonoOficina: TELEFONO_OFICINA,
 
   correo: "colegiodeingenieroscivilestg@gmail.com",
   correoContabilidad: "cictgcontabilidad@gmail.com",
