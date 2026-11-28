@@ -660,7 +660,8 @@
 }
 
 /* =========================================================
-   DETALLE DE LA CARTA DE RTEC (solo /tramites/rt): checklist, aranceles, viáticos y formatos.
+   CARTA DE RTEC (solo /tramites/rt): tarjeta con 3 pestañas (requisitos y formatos, aranceles, viáticos).
+   Reutiliza las clases de «Requisitos» (.tr-req-tarjeta, .tr-req-tabs, .tr-req-tab, .tr-req-panel).
    Componente: DetalleRtec.jsx · datos: src/data/requisitos.js
    ========================================================= */
 .rtec-seccion {
@@ -668,48 +669,35 @@
   background: #fff;
 }
 
-.rtec-pila {
-  display: grid;
-  gap: var(--esp-7);
-}
-
-.rtec-bloque {
-  padding: var(--esp-6);
-  border: 1px solid var(--color-borde);
-  border-radius: 24px;
-  background: var(--color-blanco);
-  box-shadow: 0 1px 2px rgba(56, 54, 55, 0.05), 0 18px 44px rgba(56, 54, 55, 0.08);
-}
-
-.rtec-cabecera {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--esp-4);
-  margin-bottom: var(--esp-5);
-}
-
-.rtec-cabecera h2 {
-  margin: 0 0 var(--esp-2);
+.rtec-seccion h2 {
+  margin: 0 0 28px;
   color: var(--tr-red);
-  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   line-height: 1.25;
 }
 
-.rtec-cabecera p {
-  margin: 0;
-  line-height: 1.65;
+/* Tres pestañas en fila; en pantallas angostas, una debajo de otra */
+.rtec-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.rtec-icono {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--color-rojo-suave);
-  color: var(--tr-red);
+.rtec-intro {
+  margin: 0 0 var(--esp-5);
+  line-height: 1.7;
+}
+
+.rtec-subtitulo {
+  margin: var(--esp-6) 0 var(--esp-2);
+  color: var(--tr-dark);
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.rtec-presencial {
+  margin: 0 0 var(--esp-4);
+  line-height: 1.7;
 }
 
 /* ---------- Checklist ---------- */
@@ -904,19 +892,15 @@
   color: var(--tr-red-dark);
 }
 
+@media (max-width: 860px) {
+  .rtec-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   .rtec-seccion {
     padding: 3rem 0;
-  }
-
-  .rtec-bloque {
-    padding: var(--esp-4);
-    border-radius: 18px;
-  }
-
-  .rtec-cabecera {
-    flex-direction: column;
-    gap: var(--esp-3);
   }
 
   .rtec-formatos {

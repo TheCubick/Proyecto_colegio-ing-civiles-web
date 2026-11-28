@@ -24,7 +24,7 @@ export const comisiones = [
   {
     icono: BadgeCheck,
     titulo: "Representantes Técnicos (RT)",
-    texto: "Ingenieros autorizados ante la Secretaría de la Honestidad y Buen Gobierno con claves de especialidad.",
+    texto: "Ingenieros autorizados ante la Secretaría Anticorrupción y Buen Gobierno (SABG) con claves de especialidad.",
     enlace: { to: "/tramites/rt", label: "Ver trámite" },
   },
   {

@@ -18,7 +18,7 @@ const SELECTORES = [
   // bloques y figuras
   ".tr-req-tarjeta", ".tr-figure", ".sv-figure", ".mv-organigrama-figura", ".ss-articulo",
   ".ea-item", ".td-riesgos", ".td-contratar-pie", ".tr-cta-box", ".sv-cta-box", ".mv-privacidad-box",
-  ".bc-banner", ".rtec-bloque",
+  ".bc-banner",
 ].join(",");
 
 const COLUMNAS = 4; // el retraso se reinicia cada 4 tarjetas: una «ola» por fila, no una cola larga

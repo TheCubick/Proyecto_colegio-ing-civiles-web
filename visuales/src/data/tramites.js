@@ -53,7 +53,7 @@ export const tramites = {
     queEs: {
       titulo: "¿Qué es un Representante Técnico?",
       texto:
-        "Los Representantes Técnicos de Empresas Constructoras son ingenieros autorizados ante la Secretaría de la Honestidad y Buen Gobierno. Cuentan con claves de especialidad que acreditan su experiencia en distintas áreas de la construcción. El Colegio gestiona y respalda a sus agremiados para la obtención y mantenimiento de estas claves.",
+        "Los Representantes Técnicos de Empresas Constructoras son ingenieros autorizados ante la Secretaría Anticorrupción y Buen Gobierno (SABG). Cuentan con claves de especialidad que acreditan su experiencia en distintas áreas de la construcción. El Colegio gestiona y respalda a sus agremiados para la obtención y mantenimiento de estas claves.",
       imagen: "/img/paginas/tramites/rt.jpg",
       alt: "Representante Técnico revisando planos de una obra",
     },
