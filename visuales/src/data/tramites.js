@@ -11,7 +11,6 @@
   - video:          (opcional) video de fondo del encabezado. Sin video, el encabezado es claro.
   - queEs:          bloque de texto + imagen bajo el encabezado.
   - info:           bloques ampliados (funciones, normativa, contratación) de data/tramitesInfo.js.
-  - pdfRequisitos:  (opcional) PDF de la lista de documentos. Si no hay, no se muestra el botón.
   - estatuto:       (opcional) artículo de los Estatutos con los requisitos de la figura
                     (texto oficial del Colegio, data/estatutos.js).
   - rtec:           (opcional, solo RT) checklist de la carta, aranceles, viáticos y formatos en blanco

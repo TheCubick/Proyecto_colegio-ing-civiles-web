@@ -15,8 +15,7 @@
 }
 
 .tr-page h1,
-.tr-page h2,
-.tr-btn {
+.tr-page h2 {
   font-family: "Montserrat", "Segoe UI", sans-serif;
 }
 
@@ -379,73 +378,6 @@
   }
 }
 
-/* ---------- Llamado a la acción ---------- */
-.tr-cta {
-  padding: 4.5rem 0;
-}
-
-.tr-cta-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-.tr-cta h2 {
-  margin: 0 0 8px;
-  color: var(--tr-dark);
-  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
-  font-weight: 700;
-}
-
-.tr-cta p {
-  margin: 0;
-  line-height: 1.6;
-}
-
-.tr-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.tr-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 24px;
-  border: 2px solid var(--tr-red);
-  border-radius: 8px;
-  font-size: 1rem; /* Actualizado de 15px (~0.9375rem) a 1rem (texto normal) */
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
-}
-
-.tr-btn-primary {
-  background: var(--tr-red);
-  color: #fff;
-}
-
-.tr-btn-primary:hover {
-  border-color: var(--tr-red-dark);
-  background: var(--tr-red-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(150, 46, 53, 0.3);
-}
-
-.tr-btn-secondary {
-  background: transparent;
-  color: var(--tr-red);
-}
-
-.tr-btn-secondary:hover {
-  background: rgba(186, 42, 51, 0.08);
-  transform: translateY(-2px);
-}
-
-.tr-btn:focus-visible,
 .tr-breadcrumb a:focus-visible {
   outline: 2px solid var(--tr-red-dark);
   outline-offset: 3px;
@@ -461,19 +393,13 @@
     grid-template-columns: 1fr;
     gap: 36px;
   }
-
-  .tr-cta-box {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 /* Menos aire en tablet/celular (601-768px se quedaba con el espaciado de escritorio).
    El hero NO se toca aquí: su padding superior deja espacio al header fijo. */
 @media (max-width: 768px) {
   .tr-content,
-  .tr-requisitos,
-  .tr-cta {
+  .tr-requisitos {
     padding: 3.25rem 0;
   }
 }
@@ -488,14 +414,8 @@
   }
 
   .tr-content,
-  .tr-requisitos,
-  .tr-cta {
+  .tr-requisitos {
     padding: 3rem 0;
-  }
-
-  .tr-cta-actions,
-  .tr-btn {
-    width: 100%;
   }
 }
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowRight, Download } from "lucide-react";
 import ModalContacto from "../../ui/ModalContacto/ModalContacto";
 import Migas from "../../ui/Migas/Migas";
 import VideoFondo from "../../ui/VideoFondo/VideoFondo";
@@ -21,7 +20,7 @@ import "./PaginaTramite.css";
 */
 export default function PaginaTramite({ datos }) {
   useRevelarAlBajar();
-  const { sigla, titulo, intro, icono: Icono, video, queEs, info, pdfRequisitos, estatuto } = datos;
+  const { sigla, titulo, intro, icono: Icono, video, queEs, info, estatuto } = datos;
   const [contactoAbierto, setContactoAbierto] = useState(false);
 
   // Las animaciones de entrada solo se usan en el encabezado con video.
@@ -69,31 +68,6 @@ export default function PaginaTramite({ datos }) {
       <RequisitosTramite estatuto={estatuto} />
 
       {datos.rtec && <DetalleRtec rtec={datos.rtec} />}
-
-      <section className="tr-cta fondo-luz-institucional">
-        <div className="tr-container tr-cta-box fondo-profundo">
-          <div>
-            <h2>¿Listo para iniciar tu trámite?</h2>
-            <p>
-              {pdfRequisitos
-                ? "Descarga la lista de documentos o contáctanos para recibir orientación."
-                : "Contáctanos para recibir orientación."}
-            </p>
-          </div>
-          <div className="tr-cta-actions">
-            {pdfRequisitos && (
-              <a href={pdfRequisitos} download className="tr-btn tr-btn-primary">
-                <Download size={18} aria-hidden="true" />
-                Descargar Lista de Documentos
-              </a>
-            )}
-            <button type="button" className="tr-btn tr-btn-secondary" onClick={() => setContactoAbierto(true)}>
-              Iniciar Trámite
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
 
       <ModalContacto isOpen={contactoAbierto} onClose={() => setContactoAbierto(false)} />
     </main>

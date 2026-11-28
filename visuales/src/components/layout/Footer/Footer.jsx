@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
-import { ChevronRight, Clock, Mail, MapPin, MessageCircle, Phone, UserPlus } from "lucide-react";
+import { ChevronRight, Clock, Mail, MapPin, Phone, UserPlus } from "lucide-react";
 import { paginasDe } from "../../../config/rutas";
 import { contacto, LOGO, NOMBRE_COLEGIO, SIGLAS } from "../../../data/contacto";
 import { documentosLegales } from "../../../data/documentos";
 import { correoLegible, enlaceCorreo, enlaceTelefono, enlaceWhatsapp } from "../../../utils/enlaces";
-import { IconoFacebook, IconoInstagram } from "./IconosRedes";
+import { IconoFacebook, IconoInstagram, IconoWhatsapp } from "./IconosRedes";
 import "./Footer.css";
 
 /*
   PIE DE PÁGINA.
+  - El contacto va antes que los enlaces de navegación (es lo que más se busca en el pie).
   - Las columnas de enlaces salen de src/config/rutas.js.
   - Teléfonos, correos, horario y delegaciones salen de src/data/contacto.js.
 */
@@ -18,7 +19,7 @@ const anioActual = new Date().getFullYear();
 const redes = [
   { href: contacto.redes.facebook, etiqueta: "Facebook del Colegio", icono: <IconoFacebook /> },
   { href: contacto.redes.instagram, etiqueta: "Instagram del Colegio", icono: <IconoInstagram /> },
-  { href: enlaceWhatsapp(), etiqueta: "Escríbenos por WhatsApp", icono: <MessageCircle size={18} aria-hidden="true" /> },
+  { href: enlaceWhatsapp(), etiqueta: "Escríbenos por WhatsApp", icono: <IconoWhatsapp /> },
 ];
 
 function ColumnaEnlaces({ titulo, paginas }) {
@@ -67,16 +68,6 @@ export default function Footer() {
             </ul>
           </section>
 
-          <ColumnaEnlaces titulo="Trámites y Servicios" paginas={paginasDe("Trámites", "Servicios")} />
-
-          <div className="cic-footer-col">
-            <ColumnaEnlaces titulo="Eventos y El Colegio" paginas={paginasDe("Eventos", "Conócenos")} />
-            <Link to="#afiliacion" className="cic-footer-cta">
-              Afíliate al Colegio
-              <UserPlus size={16} aria-hidden="true" />
-            </Link>
-          </div>
-
           <section className="cic-footer-col">
             <h2 className="cic-footer-title">Contacto</h2>
             <ul className="cic-footer-contact">
@@ -101,6 +92,13 @@ export default function Footer() {
                         </a>
                       </li>
                     ))}
+                    <li className="cic-footer-phones-ancho">
+                      <a href={enlaceTelefono(contacto.whatsappContabilidad)} className="cic-footer-phone">
+                        <Phone size={16} aria-hidden="true" />
+                        Contabilidad
+                        <span>{contacto.whatsappContabilidad}</span>
+                      </a>
+                    </li>
                   </ul>
                 </div>
               </li>
@@ -112,14 +110,6 @@ export default function Footer() {
                       {correoLegible(correo)}
                     </a>
                   ))}
-                  <a
-                    href={enlaceWhatsapp("", contacto.whatsappContabilidad)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cic-footer-inline"
-                  >
-                    WhatsApp de contabilidad: {contacto.whatsappContabilidad}
-                  </a>
                 </div>
               </li>
               <li>
@@ -142,6 +132,16 @@ export default function Footer() {
               ))}
             </div>
           </section>
+
+          <ColumnaEnlaces titulo="Trámites y Servicios" paginas={paginasDe("Trámites", "Servicios")} />
+
+          <div className="cic-footer-col">
+            <ColumnaEnlaces titulo="Eventos y El Colegio" paginas={paginasDe("Eventos", "Conócenos")} />
+            <Link to="#afiliacion" className="cic-footer-cta">
+              Afíliate al Colegio
+              <UserPlus size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="cic-footer-bottom">
