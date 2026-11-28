@@ -7,7 +7,7 @@ const pasosContratacion = (perito) => [
   {
     titulo: "Contacta al Colegio",
     texto:
-      "Comunícate por teléfono, WhatsApp o correo electrónico, o acude directamente a nuestras oficinas en horario de atención.",
+      "Llama, escríbenos por WhatsApp o correo, o acude directamente a nuestras oficinas en horario de atención.",
   },
   {
     titulo: "Describe tu proyecto",

@@ -16,7 +16,7 @@ const SELECTORES = [
   ".sv-card", ".sv-oficiales-lista li", ".mv-card", ".mv-mas-link", ".com-card", ".asm-card",
   ".ob-card", ".ss-resumen-card", ".td-funcion", ".td-paso", ".cc-card", ".cc-curso",
   // bloques y figuras
-  ".tr-req-tarjeta", ".tr-figure", ".sv-figure", ".mv-organigrama-figura", ".ss-articulo",
+  ".tr-req-tarjeta", ".tr-intro-card", ".mv-organigrama-figura", ".ss-articulo",
   ".ea-item", ".td-riesgos", ".td-contratar-pie", ".sv-cta-box", ".mv-privacidad-box",
   ".bc-banner",
 ].join(",");

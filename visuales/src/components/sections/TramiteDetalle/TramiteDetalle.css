@@ -196,7 +196,7 @@
 .td-paso-tarjeta {
   position: relative;
   flex: 1;
-  padding: var(--esp-5) var(--esp-5) var(--esp-6);
+  padding: var(--esp-5) 20px var(--esp-6);
   overflow: hidden;
   border-radius: 20px;
   background: #fff;
@@ -439,5 +439,32 @@
 @media (max-width: 480px) {
   .td-paso-tarjeta {
     padding: var(--esp-5) var(--esp-4) var(--esp-6);
+  }
+}
+
+/* Celular: en vez de la línea de tiempo vertical (que dejaba el texto en ~250 px y abría huecos
+   enormes al justificar), cada paso es un bloque: número con línea punteada arriba y la tarjeta
+   a todo el ancho (~310 px de texto). */
+@media (max-width: 600px) {
+  .td-paso {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    padding-bottom: var(--esp-5);
+  }
+
+  .td-paso-marca {
+    align-items: center;
+    align-self: auto;
+  }
+
+  .td-paso:not(:last-child) .td-paso-marca::after {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: 64px;
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 10px, transparent 10px 18px);
   }
 }

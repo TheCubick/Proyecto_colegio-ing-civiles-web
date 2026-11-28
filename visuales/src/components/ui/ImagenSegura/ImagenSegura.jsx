@@ -6,7 +6,7 @@ import { ImageOff } from "lucide-react";
   gris con un ícono y, opcionalmente, un texto como «Imagen pendiente».
 
   Uso:
-    <ImagenSegura src="/img/paginas/tramites/dro.jpg" alt="Descripción" claseVacia="tr-img-placeholder"
+    <ImagenSegura src="/img/posts/10.webp" alt="Descripción" claseVacia="cc-img-vacia"
                   texto="Imagen pendiente" />
 
   - className:   clase de la imagen (también se aplica al recuadro gris).

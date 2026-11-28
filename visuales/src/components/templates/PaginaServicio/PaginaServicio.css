@@ -146,54 +146,51 @@
   text-wrap: pretty;
 }
 
-/* ---------- Información + imagen ---------- */
+/* ---------- Introducción «¿En qué consiste…?» (sin foto: tarjeta editorial con ícono como acento) ---------- */
 .sv-content {
   padding: 4.5rem 0;
 }
 
-.sv-content-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
 .sv-card-main {
-  padding: 36px;
-  border-left: 5px solid var(--sv-red);
-}
-
-
-.sv-figure {
-  margin: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 48px 56px;
   overflow: hidden;
+  border-left: 5px solid var(--sv-red);
   border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(150, 46, 53, 0.25);
-  aspect-ratio: 4 / 3;
+  box-shadow: 0 18px 40px rgba(56, 54, 55, 0.1);
 }
 
-.sv-figure img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+.sv-card-main .sv-card-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--sv-red), var(--sv-red-dark));
+  box-shadow: 0 10px 24px rgba(150, 46, 53, 0.3);
+  color: #fff;
 }
 
-.sv-figure:hover img {
-  transform: scale(1.04);
+.sv-card-cuerpo {
+  position: relative;
+  max-width: 46rem;
 }
 
-.sv-img-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 100%;
-  background: var(--sv-light);
-  color: var(--color-texto-suave);
-  font-size: 1rem; /* Actualizado de 0.9rem a 1rem (texto normal) */
+.sv-card-main h2 {
+  margin: 0 0 16px;
+  line-height: 1.25;
+}
+
+/* Ícono grande y muy tenue al fondo: llena el costado derecho sin competir con el texto */
+.sv-card-marca {
+  position: absolute;
+  right: -24px;
+  bottom: -44px;
+  color: rgba(186, 42, 51, 0.07);
+  pointer-events: none;
 }
 
 /* ---------- Bloque destacado ---------- */
@@ -290,11 +287,6 @@
 @media (max-width: 850px) {
   .sv-hero {
     padding-top: 8rem;
-  }
-
-  .sv-content-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
   }
 
   .sv-cta-box {
@@ -394,4 +386,32 @@
   font-size: 1rem;
   text-align: var(--alineacion-lectura);
   hyphens: none;
+}
+
+/* Introducción en tablet y celular: el ícono pasa arriba y el texto ocupa todo el ancho */
+@media (max-width: 768px) {
+  .sv-card-main {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 32px 24px;
+  }
+
+  .sv-card-main .sv-card-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .sv-card-marca {
+    right: -30px;
+    bottom: -30px;
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sv-card-main {
+    padding: 28px 20px;
+    border-left-width: 4px;
+  }
 }

@@ -448,6 +448,16 @@ html body main :is(.td-paso-tarjeta p, .rtec-lista-cuerpo p, .rtec-sublista li) 
   overflow-wrap: break-word;
 }
 
+/* Lo mismo en las introducciones «¿Qué es…?» / «¿En qué consiste…?», pero solo en celular (en escritorio la columna es ancha). */
+@media (max-width: 600px) {
+  html body main :is(.tr-text p, .sv-card-cuerpo p) {
+    hyphens: auto !important;
+    -webkit-hyphens: auto !important;
+    hyphenate-limit-chars: 7 3 3;
+    overflow-wrap: break-word;
+  }
+}
+
 /* Excepciones: estados vacíos, errores y pies de foto, centrados */
 html body main :is(.asm-vacio, .cc-cursos-vacio, .ne-page, .estado-error) :is(p, li),
 html body main figcaption {
@@ -923,14 +933,5 @@ body :is(.tr-cta-box, .sv-cta-box) :is(.tr-btn, .sv-btn):focus-visible {
   html body .ea-item:hover {
     border-color: rgba(186, 42, 51, 0.35);
     box-shadow: 0 10px 26px rgba(150, 46, 53, 0.1);
-  }
-
-  /* Figuras: el zoom suave de la foto ya existía en Servicios; se extiende a Trámites (el organigrama no se toca) */
-  html body .tr-figure img {
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  html body .tr-figure:hover img {
-    transform: scale(1.03);
   }
 }

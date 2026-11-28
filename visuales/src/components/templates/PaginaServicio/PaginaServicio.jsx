@@ -2,10 +2,8 @@ import { useState } from "react";
 import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
 import ModalContacto from "../../ui/ModalContacto/ModalContacto";
 import Migas from "../../ui/Migas/Migas";
-import GaleriaCarrusel from "../../ui/GaleriaCarrusel/GaleriaCarrusel";
 import IndicadorCarrusel from "../../ui/IndicadorCarrusel/IndicadorCarrusel";
 import useIndicadorCarrusel from "../../../hooks/useIndicadorCarrusel";
-import { galerias } from "../../../data/galerias";
 import { enlaceCorreo } from "../../../utils/enlaces";
 import useRevelarAlBajar from "../../../hooks/useRevelarAlBajar";
 import "./PaginaServicio.css";
@@ -17,7 +15,7 @@ import "./PaginaServicio.css";
 */
 export default function PaginaServicio({ datos }) {
   useRevelarAlBajar();
-  const { titulo, intro, asuntoCorreo, textoBoton, descripcion, imagen, alt, tituloTarjetas, tarjetas, cta } = datos;
+  const { titulo, intro, asuntoCorreo, textoBoton, descripcion, tituloTarjetas, tarjetas, cta } = datos;
   const serviciosOficiales = datos.serviciosOficiales ?? [];
   const [contactoAbierto, setContactoAbierto] = useState(false);
   const mailto = enlaceCorreo(undefined, asuntoCorreo);
@@ -40,22 +38,19 @@ export default function PaginaServicio({ datos }) {
         </div>
       </section>
 
+      {/* Introducción sin foto: tarjeta editorial con el ícono del servicio como acento (el Colegio pidió no usar fotos ilustrativas) */}
       <section className="sv-content fondo-cuadricula">
-        <div className="sv-container sv-content-grid">
+        <div className="sv-container">
           <article className="sv-card sv-card-main">
-            <span className="sv-card-icon">
-              <IconoDescripcion size={26} aria-hidden="true" />
+            <span className="sv-card-icon" aria-hidden="true">
+              <IconoDescripcion size={30} />
             </span>
-            <h2>¿En qué consiste el servicio?</h2>
-            <p>{descripcion.texto}</p>
+            <div className="sv-card-cuerpo">
+              <h2>¿En qué consiste el servicio?</h2>
+              <p>{descripcion.texto}</p>
+            </div>
+            <IconoDescripcion className="sv-card-marca" size={280} strokeWidth={1.25} aria-hidden="true" />
           </article>
-          <figure className="sv-figure">
-            <GaleriaCarrusel
-              key={datos.galeria}
-              fotos={galerias[datos.galeria]}
-              respaldo={{ src: imagen, alt }}
-            />
-          </figure>
         </div>
       </section>
 

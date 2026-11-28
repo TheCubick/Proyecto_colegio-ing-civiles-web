@@ -2,8 +2,6 @@ import { useState } from "react";
 import ModalContacto from "../../ui/ModalContacto/ModalContacto";
 import Migas from "../../ui/Migas/Migas";
 import VideoFondo from "../../ui/VideoFondo/VideoFondo";
-import GaleriaCarrusel from "../../ui/GaleriaCarrusel/GaleriaCarrusel";
-import { galerias } from "../../../data/galerias";
 import TramiteDetalle from "../../sections/TramiteDetalle/TramiteDetalle";
 import RequisitosTramite from "./RequisitosTramite";
 import DetalleRtec from "./DetalleRtec";
@@ -47,19 +45,19 @@ export default function PaginaTramite({ datos }) {
         </div>
       </section>
 
+      {/* Introducción sin foto: bloque editorial con el ícono del trámite como acento (el Colegio pidió no usar fotos ilustrativas) */}
       <section className="tr-content fondo-cuadricula">
-        <div className="tr-container tr-content-grid">
-          <div className="tr-text">
-            <h2>{queEs.titulo}</h2>
-            <p>{queEs.texto}</p>
-          </div>
-          <figure className="tr-figure">
-            <GaleriaCarrusel
-              key={datos.galeria}
-              fotos={galerias[datos.galeria]}
-              respaldo={{ src: queEs.imagen, alt: queEs.alt }}
-            />
-          </figure>
+        <div className="tr-container">
+          <article className="tr-intro-card">
+            <span className="tr-intro-icono" aria-hidden="true">
+              <Icono size={30} />
+            </span>
+            <div className="tr-text">
+              <h2>{queEs.titulo}</h2>
+              <p>{queEs.texto}</p>
+            </div>
+            <Icono className="tr-intro-marca" size={280} strokeWidth={1.25} aria-hidden="true" />
+          </article>
         </div>
       </section>
 
