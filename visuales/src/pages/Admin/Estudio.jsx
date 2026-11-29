@@ -39,7 +39,7 @@ const Contador = ({ actual, maximo, recomendado }) => (
 );
 
 /* ---------- Campos de cada tipo ---------- */
-function CamposNoticia({ fila, cambiar, subirImagen, insertarClausula, refTexto, alEnfocarTexto, clausulaIncluida }) {
+function CamposNoticia({ fila, cambiar, subirImagen, insertarClausula, refTexto, clausulaIncluida }) {
   return (
     <>
       <ZonaImagen
@@ -65,7 +65,6 @@ function CamposNoticia({ fila, cambiar, subirImagen, insertarClausula, refTexto,
           ref={refTexto}
           rows={7}
           value={fila.texto}
-          onFocus={alEnfocarTexto}
           onChange={(e) => cambiar({ texto: e.target.value })}
         />
       </Campo>
@@ -74,10 +73,10 @@ function CamposNoticia({ fila, cambiar, subirImagen, insertarClausula, refTexto,
         className={`adm-btn adm-btn--suave adm-btn--chico adm-btn--izquierda${clausulaIncluida ? " is-incluida" : ""}`}
         onClick={insertarClausula}
         disabled={clausulaIncluida}
-        title={clausulaIncluida ? undefined : "Se inserta donde está el cursor del texto"}
+        title={clausulaIncluida ? undefined : "Se agrega al final del texto"}
       >
         {clausulaIncluida ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
-        {clausulaIncluida ? "✓ Cláusula apartidista incluida" : `Insertar «${CLAUSULA_NEUTRALIDAD}»`}
+        {clausulaIncluida ? "Cláusula apartidista incluida" : `Insertar «${CLAUSULA_NEUTRALIDAD}»`}
       </button>
     </>
   );
@@ -260,7 +259,6 @@ export default function Estudio({ tipo, filaInicial, onCancelar, onGuardar }) {
   const [error, setError] = useState("");
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const refTexto = useRef(null);
-  const textoTocado = useRef(false); // ¿ya se puso el cursor en el cuerpo de la noticia?
 
   const cambiar = (cambios) => setFila((actual) => ({ ...actual, ...(typeof cambios === "function" ? cambios(actual) : cambios) }));
   const subirImagen = (archivo) => repositorio.subirImagen(archivo, tipo);
@@ -274,34 +272,30 @@ export default function Estudio({ tipo, filaInicial, onCancelar, onGuardar }) {
       detalle: "Describe cada foto: la leen las personas que usan lector de pantalla.",
     });
   }
-  const color = colorSemaforo(hallazgos);
   const faltan = camposFaltantes(tipo, fila);
+  // Con campos obligatorios vacíos no se muestra «Todo en orden»: el estado es «pendiente» (neutro)
+  const colorReglas = colorSemaforo(hallazgos);
+  const color = colorReglas === "verde" && faltan.length > 0 ? "pendiente" : colorReglas;
   const sinCambios = JSON.stringify(fila) === JSON.stringify(inicial);
-  const puedePublicar = color !== "rojo" && faltan.length === 0;
+  const puedePublicar = colorReglas !== "rojo" && faltan.length === 0;
 
   const clausulaIncluida = tieneClausula(config.textos(fila).filter(Boolean).join("\n"));
 
-  // Inserta la cláusula donde está el cursor del cuerpo de la noticia. Si nunca se puso el
-  // cursor ahí, va al final (antes el navegador reportaba la posición 0 y quedaba al inicio).
-  // Si el texto ya la contiene, no hace nada (el botón aparece deshabilitado).
+  // Agrega la cláusula al FINAL del cuerpo, bien separada del texto. Si el cuerpo está vacío (o la
+  // última frase ya terminó con punto) empieza con mayúscula: «Como Asociación Civil…».
+  // Si el texto ya la contiene no hace nada (el botón aparece deshabilitado).
   const insertarClausula = () => {
     if (clausulaIncluida) return;
-    const campo = refTexto.current;
-    const texto = fila.texto ?? "";
-    const usarCursor = textoTocado.current && campo;
-    const inicio = usarCursor ? campo.selectionStart : texto.length;
-    const fin = usarCursor ? campo.selectionEnd : texto.length;
-    const antes = texto.slice(0, inicio);
-    const despues = texto.slice(fin);
-    const separador = antes && !/\s$/.test(antes) ? " " : "";
-    const espacioFinal = despues && /^[\p{L}\d]/u.test(despues) ? " " : "";
-    const agregado = `${separador}${CLAUSULA_NEUTRALIDAD}${espacioFinal}`;
-    cambiar({ texto: `${antes}${agregado}${despues}` });
-    textoTocado.current = true;
+    const base = (fila.texto ?? "").replace(/\s+$/, "");
+    const iniciaFrase = !base || /[.!?…]["»”)]?$/.test(base);
+    const clausula = iniciaFrase ? CLAUSULA_NEUTRALIDAD.charAt(0).toUpperCase() + CLAUSULA_NEUTRALIDAD.slice(1) : CLAUSULA_NEUTRALIDAD;
+    const texto = base ? `${base} ${clausula}` : clausula;
+    cambiar({ texto });
     requestAnimationFrame(() => {
+      const campo = refTexto.current;
       if (!campo) return;
       campo.focus();
-      campo.setSelectionRange(inicio + agregado.length, inicio + agregado.length);
+      campo.setSelectionRange(texto.length, texto.length);
     });
   };
 
@@ -344,9 +338,6 @@ export default function Estudio({ tipo, filaInicial, onCancelar, onGuardar }) {
             subirImagen={subirImagen}
             insertarClausula={insertarClausula}
             refTexto={refTexto}
-            alEnfocarTexto={() => {
-              textoTocado.current = true;
-            }}
             clausulaIncluida={clausulaIncluida}
           />
 

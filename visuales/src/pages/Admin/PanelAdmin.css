@@ -255,6 +255,25 @@
   resize: vertical;
 }
 
+/* Calendario nativo legible: sin esto, con el sistema en modo oscuro el selector sale blanco sobre blanco */
+.adm-app input[type="date"] {
+  color: var(--color-gris-oscuro);
+  color-scheme: light;
+}
+
+.adm-app input[type="date"]::-webkit-datetime-edit,
+.adm-app input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.adm-app input[type="date"]::-webkit-datetime-edit-text,
+.adm-app input[type="date"]::-webkit-datetime-edit-day-field,
+.adm-app input[type="date"]::-webkit-datetime-edit-month-field,
+.adm-app input[type="date"]::-webkit-datetime-edit-year-field {
+  color: var(--color-gris-oscuro);
+}
+
+.adm-app input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
 .adm-app :is(input, textarea):hover,
 .adm-acceso input:hover {
   border-color: rgba(56, 54, 55, 0.3);
@@ -325,8 +344,8 @@
 }
 
 .adm-modo--nube {
-  background: var(--color-rojo-tenue);
-  color: var(--color-rojo-oscuro);
+  background: rgba(56, 54, 55, 0.08);
+  color: var(--color-gris-oscuro);
 }
 
 .adm-chip {
@@ -948,7 +967,7 @@
 }
 
 .adm-tabla th {
-  padding: var(--esp-3) var(--esp-4);
+  padding: var(--esp-3);
   border-bottom: 1px solid var(--adm-linea);
   background: rgba(229, 229, 229, 0.35);
   color: var(--color-texto-suave);
@@ -960,7 +979,7 @@
 }
 
 .adm-tabla td {
-  padding: var(--esp-3) var(--esp-4);
+  padding: var(--esp-3);
   border-bottom: 1px solid var(--adm-linea);
   vertical-align: middle;
 }
@@ -985,7 +1004,7 @@
   display: flex;
   align-items: center;
   gap: var(--esp-3);
-  min-width: 260px;
+  min-width: 220px;
 }
 
 .adm-publicacion strong {
@@ -1119,16 +1138,18 @@
 
 .adm-acciones {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: flex-end;
-  gap: var(--esp-1);
+  gap: 2px;
 }
 
 .adm-accion {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-height: 44px;
-  padding: 0 var(--esp-3);
+  padding: 0 var(--esp-2);
+  white-space: nowrap;
   border: 0;
   border-radius: var(--radio-sm);
   background: transparent;
@@ -1297,9 +1318,18 @@
   padding: var(--esp-4) var(--esp-6);
   border-top: 1px solid var(--adm-linea);
   border-radius: 0 0 20px 20px;
-  background: rgba(255, 255, 255, 0.95);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: var(--color-blanco);
+  box-shadow: 0 -10px 24px rgba(56, 54, 55, 0.08);
+}
+
+/* La barra fija ocupa ~88 px al pie: el validador y lo que se enfoca (o se desplaza a la vista)
+   queda por encima de ella, y hay aire extra antes de la barra. */
+.adm-estudio-form .adm-semaforo {
+  margin-bottom: var(--esp-5);
+}
+
+.adm-estudio-form :is(.adm-semaforo, .adm-hallazgo, input, textarea, button, label) {
+  scroll-margin-bottom: 120px;
 }
 
 /* ---------- Zona de imagen ---------- */
@@ -1482,6 +1512,11 @@
   background: var(--color-rojo-tenue);
 }
 
+/* Pendiente: sin faltas a las reglas, pero aún no se puede publicar. Neutro, sin «Todo en orden». */
+.adm-semaforo--pendiente {
+  border-left-color: rgba(56, 54, 55, 0.35);
+}
+
 .adm-semaforo-cabecera {
   display: flex;
   align-items: center;
@@ -1503,17 +1538,22 @@
    la luz encendida (forma + posición + texto), no solo con el color. */
 .adm-semaforo-luces {
   display: inline-flex;
-  flex-shrink: 0;
+  flex: 0 0 26px;
   flex-direction: column;
+  align-self: flex-start;
   gap: 4px;
+  width: 26px;
   padding: 6px;
   border-radius: var(--radio-pildora);
   background: var(--color-gris-oscuro);
 }
 
 .adm-luz {
+  flex: 0 0 14px;
   width: 14px;
+  min-width: 14px;
   height: 14px;
+  min-height: 14px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.16);
   transition: background var(--dur-media) var(--curva-estado), box-shadow var(--dur-media) var(--curva-estado);
@@ -1524,7 +1564,8 @@
   box-shadow: 0 0 10px rgba(186, 42, 51, 0.9);
 }
 
-.adm-semaforo--amarillo .adm-luz--amarillo {
+.adm-semaforo--amarillo .adm-luz--amarillo,
+.adm-semaforo--pendiente .adm-luz--amarillo {
   background: var(--color-gris-claro);
   box-shadow: 0 0 10px rgba(229, 229, 229, 0.8);
 }
@@ -1588,6 +1629,12 @@
   font-size: 0.95rem;
 }
 
+.adm-semaforo-ok svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
 /* ---------- Vista previa ---------- */
 .adm-previa {
   overflow: hidden;
@@ -1643,7 +1690,21 @@
 /* «Vista de lectura»: la ventana de la noticia tal como se abre en el sitio */
 .adm-marco--escritorio.adm-marco--lectura {
   flex-shrink: 0;
-  width: 980px; /* VistaPrevia.jsx lo reduce con «zoom» al ancho disponible */
+  /* Usa todo el ancho del panel (entre 760 y 980 px). Si el panel es más angosto que 760 px (ANCHO_LECTURA
+     en VistaPrevia.jsx), VistaPrevia.jsx lo reduce con «zoom» para que quepa. */
+  width: clamp(760px, 100%, 980px);
+}
+
+/* En lectura el lienzo casi no deja márgenes (más ancho útil = texto más grande) */
+.adm-previa-lienzo:has(.adm-marco--lectura) {
+  padding: var(--esp-4) var(--esp-2);
+}
+
+/* Pantalla ancha (dos columnas): al leer, el panel de vista previa gana espacio frente al formulario */
+@media (min-width: 1281px) {
+  .adm-estudio-cuerpo:has(.adm-marco--lectura) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
 }
 
 .adm-marco--lectura .adm-sitio {
@@ -1685,6 +1746,14 @@
 .adm-marco--celular .adm-sitio {
   padding: var(--esp-3);
   background: var(--color-blanco);
+}
+
+/* Texto justificado en la pantalla angosta del «celular»: con guiones para que no se abran huecos
+   (gana al bloque global «TEXTO JUSTIFICADO», que va con !important) */
+.adm-app .adm-marco--celular :is(p, li) {
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+  overflow-wrap: break-word;
 }
 
 /* Reglas de celular del sitio (sus @media dependen de la pantalla, no del marco) */
@@ -1738,8 +1807,23 @@
   color: var(--color-blanco);
 }
 
+/* Conectado: tarjeta clara y sobria (el rojo queda para avisos y acciones) */
 .adm-estado--nube {
-  background: linear-gradient(135deg, var(--color-rojo), var(--color-rojo-oscuro));
+  border: 1px solid var(--adm-linea);
+  border-left: 5px solid var(--color-gris-oscuro);
+  background: var(--color-blanco);
+  box-shadow: var(--adm-sombra);
+  color: var(--color-gris-oscuro);
+}
+
+.adm-estado--nube .adm-estado-icono {
+  background: rgba(56, 54, 55, 0.08);
+  color: var(--color-gris-oscuro);
+}
+
+.adm-app .adm-estado--nube p {
+  color: var(--color-texto-suave);
+  opacity: 1;
 }
 
 .adm-estado--local {
@@ -2135,6 +2219,21 @@
 
   .adm-previa-lienzo {
     max-height: none;
+  }
+}
+
+/* La tabla no cabe con los tres rótulos: se dejan solo los íconos (cada botón conserva su nombre accesible y su rótulo al pasar el mouse) */
+@media (min-width: 761px) and (max-width: 1259px) {
+  .adm-accion span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .adm-accion {
+    padding: 0 var(--esp-3);
   }
 }
 

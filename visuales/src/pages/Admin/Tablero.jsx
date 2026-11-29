@@ -183,6 +183,7 @@ export default function Tablero({ sesion, onSalir, onSesionVencida }) {
   };
 
   /* ---------- Indicadores ---------- */
+  const borradores = datos ? LISTA_TIPOS.reduce((total, { id }) => total + datos[id].filter((f) => !f.publicado).length, 0) : 0;
   const kpis = datos
     ? [
         { etiqueta: "Noticias publicadas", valor: datos.noticias.filter((f) => f.publicado).length, icono: TIPOS.noticias.icono },
@@ -190,9 +191,9 @@ export default function Tablero({ sesion, onSalir, onSesionVencida }) {
         { etiqueta: "Asambleas registradas", valor: datos.asambleas.length, icono: TIPOS.asambleas.icono },
         {
           etiqueta: "Borradores pendientes",
-          valor: LISTA_TIPOS.reduce((total, { id }) => total + datos[id].filter((f) => !f.publicado).length, 0),
+          valor: borradores,
           icono: FilePen,
-          destacado: true,
+          destacado: borradores > 0, // solo se resalta si hay algo pendiente
         },
       ]
     : [];
@@ -323,6 +324,7 @@ export default function Tablero({ sesion, onSalir, onSesionVencida }) {
               ))}
             </ul>
             <Gestor
+              key={seccion} // al cambiar de pestaña se reinician el filtro (Todos) y el buscador
               tipo={seccion}
               filas={datos[seccion]}
               pendientes={pendientes}

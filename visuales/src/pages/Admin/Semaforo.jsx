@@ -2,13 +2,16 @@ import { CircleAlert, CircleCheck, Plus, TriangleAlert } from "lucide-react";
 
 /*
   SEMÁFORO DE REGLAS CICTGZ (parte inferior del formulario del Estudio).
-  Verde: listo para publicar · Amarillo: revisar · Rojo: no se puede publicar.
+  Verde: listo para publicar · Amarillo: revisar · Rojo: no se puede publicar ·
+  Pendiente (neutro): las reglas están bien, pero aún faltan campos obligatorios.
   `faltan`: campos obligatorios vacíos (impiden publicar, pero no son una falta a las reglas).
+  «Todo en orden» solo aparece cuando de verdad se puede publicar.
 */
 const textos = {
   verde: "Todo en orden: cumple las reglas del Colegio.",
   amarillo: "Revisa los avisos antes de publicar.",
   rojo: "No se puede publicar hasta corregir lo marcado en rojo.",
+  pendiente: "Aún no está listo para publicar: completa los campos obligatorios.",
 };
 
 export default function Semaforo({ color, hallazgos, faltan, onInsertarClausula }) {

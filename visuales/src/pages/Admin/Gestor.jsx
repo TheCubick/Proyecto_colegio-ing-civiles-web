@@ -159,11 +159,11 @@ export default function Gestor({ tipo, filas, pendientes, autores, onNueva, onEd
                     </td>
                     <td data-columna="Acciones">
                       <div className="adm-acciones">
-                        <button type="button" className="adm-accion" onClick={() => onEditar(fila)} aria-label={`Editar «${titulo}»`}>
+                        <button type="button" className="adm-accion" onClick={() => onEditar(fila)} aria-label={`Editar «${titulo}»`} title="Editar">
                           <Pencil size={18} aria-hidden="true" />
                           <span>Editar</span>
                         </button>
-                        <button type="button" className="adm-accion" onClick={() => onDuplicar(fila)} aria-label={`Duplicar «${titulo}»`} disabled={ocupado}>
+                        <button type="button" className="adm-accion" onClick={() => onDuplicar(fila)} aria-label={`Duplicar «${titulo}»`} title="Duplicar" disabled={ocupado}>
                           <Copy size={18} aria-hidden="true" />
                           <span>Duplicar</span>
                         </button>
@@ -172,6 +172,7 @@ export default function Gestor({ tipo, filas, pendientes, autores, onNueva, onEd
                           className="adm-accion adm-accion--peligro"
                           onClick={() => onEliminar(fila)}
                           aria-label={`Eliminar «${titulo}»`}
+                          title="Eliminar"
                           disabled={ocupado}
                         >
                           <Trash2 size={18} aria-hidden="true" />

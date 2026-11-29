@@ -17,8 +17,10 @@ const destino = {
 
 const nada = () => {};
 
-// La «Vista de lectura» en escritorio se dibuja al ancho real de la ventana del sitio y se reduce a escala
-const ANCHO_LECTURA = 980;
+// La «Vista de lectura» en escritorio se dibuja a este ancho (≥ 720 px para que la ventana quede en dos
+// columnas, foto + texto, como en el sitio) y se reduce a escala al ancho del panel. Cuanto menor el ancho,
+// más grande se lee el texto.
+const ANCHO_LECTURA = 760;
 
 // Clave corta para volver a dibujar la tarjeta cuando cambia la foto (las fotos locales son textos muy largos).
 const claveDe = (texto = "") => (texto ? `${texto.length}-${texto.slice(-24)}` : "sin-foto");

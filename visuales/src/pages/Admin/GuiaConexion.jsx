@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { CircleAlert, CircleCheck, Cloud, Database, Download, ExternalLink, MonitorSmartphone, RotateCcw, ShieldCheck, Users } from "lucide-react";
-import { servidorSupabase, supabaseConfigurado } from "../../utils/supabaseClient";
+import { CircleAlert, CircleCheck, CloudCheck, Database, Download, ExternalLink, MonitorSmartphone, RotateCcw, ShieldCheck, Users } from "lucide-react";
+import { supabaseConfigurado } from "../../utils/supabaseClient";
 import { respaldo, TIPOS_CONTENIDO } from "../../utils/contenido";
 import { TIPOS, fechaCorta } from "./tipos";
 import { repositorio } from "./repositorio";
@@ -40,7 +40,7 @@ function PerfilesActivos({ perfiles, error, idSesion }) {
         Perfiles administrativos activos
         {perfiles && perfiles.length > 0 && <span className="adm-perfiles-num">{perfiles.length}</span>}
       </h3>
-      <p>Cuentas con permiso para entrar al panel (tabla «perfiles»). Las cuentas se crean por invitación en Supabase.</p>
+      <p>Cuentas con permiso para entrar al panel. Las cuentas se crean por invitación en Supabase.</p>
 
       {perfiles === null && <span className="esqueleto adm-esqueleto-perfiles" role="status" aria-label="Cargando perfiles" />}
 
@@ -120,13 +120,13 @@ export default function GuiaConexion({ datos, onRecargar, notificar, perfiles, e
     <div className="adm-guia">
       <section className={`adm-estado ${supabaseConfigurado ? "adm-estado--nube" : "adm-estado--local"}`}>
         <span className="adm-estado-icono" aria-hidden="true">
-          {supabaseConfigurado ? <Cloud size={30} /> : <MonitorSmartphone size={30} />}
+          {supabaseConfigurado ? <CloudCheck size={30} /> : <MonitorSmartphone size={30} />}
         </span>
         <div>
           <h2>{supabaseConfigurado ? "Conectado a Supabase" : "Modo vista previa local"}</h2>
           <p>
             {supabaseConfigurado
-              ? `Proyecto: ${servidorSupabase}. Lo que publiques aparece en el sitio para todas las personas.`
+              ? "Lo que publiques aparece en el sitio para todas las personas."
               : "Todo lo que hagas se guarda solo en este navegador: sirve para probar y presentar el panel. Nadie más lo ve."}
           </p>
         </div>
