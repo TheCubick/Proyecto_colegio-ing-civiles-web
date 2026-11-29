@@ -21,7 +21,7 @@ const CATEGORIAS = [
   { id: "servicios", etiqueta: "Servicios y vinculación", icono: Wrench, grupos: ["Servicios"] },
 ];
 
-const ETIQUETA_GRUPO = { Trámites: "Trámite", Servicios: "Servicio" };
+const ETIQUETA_GRUPO = { Trámites: "Trámite", Servicios: "Servicio" }; // solo para lectores de pantalla
 const CURVA = [0.22, 1, 0.36, 1];
 
 export default function CatalogoServicios() {
@@ -67,9 +67,11 @@ export default function CatalogoServicios() {
                     <span className="cs-card-icono" aria-hidden="true">
                       <Icono size={30} strokeWidth={1.75} />
                     </span>
-                    <span className="cs-card-categoria">{ETIQUETA_GRUPO[grupo]}</span>
                   </span>
-                  <span className="cs-card-titulo">{titulo}</span>
+                  <span className="cs-card-titulo">
+                    <span className="sr-only">{ETIQUETA_GRUPO[grupo]}: </span>
+                    {titulo}
+                  </span>
                   <span className="cs-card-texto">{extractosCatalogo[ruta] ?? descripcion}</span>
                   <span className="cs-card-pie">
                     Ver requisitos y contacto

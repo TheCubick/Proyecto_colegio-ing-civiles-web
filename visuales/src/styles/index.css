@@ -432,7 +432,7 @@ body .red-card :is(p, h2, h3),
      a las otras reglas !important de alineación (listas de contacto, menús, estados vacíos).
    - Fuera de alcance a propósito: el panel /admin (interfaz interna, no es texto de lectura).
    ========================================================= */
-html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, li, dd, blockquote):not(:where(.cards-grid, .cs-grid, .cn-grid, .mv-valores-grid, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) *, :where(.cic-footer-text, .asm-vacio)),
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, li, dd, blockquote):not(:where(.cards-grid, .cs-grid, .cn-grid, .mv-valores-grid, .mv-compromisos, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) *, :where(.cic-footer-text, .asm-vacio)),
 html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) .ae-texto {
   text-align: justify !important;
   text-align-last: left !important;
@@ -472,7 +472,7 @@ html body main figcaption {
 /* A la izquierda: títulos y frases cortas de tarjetas, índice de Estatutos, requisitos del pop-up,
    texto sobre el carrusel y párrafo de marca del pie (mismo listado que el :not() de arriba;
    las tarjetas rojas de Inicio, .cards-grid, siguen centradas por su propia regla). */
-html body :is(.cs-grid, .cn-grid, .mv-valores-grid, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) :is(p, li, dd, span, a, h2, h3, h4, strong, small, time),
+html body :is(.cs-grid, .cn-grid, .mv-valores-grid, .mv-compromisos, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) :is(p, li, dd, span, a, h2, h3, h4, strong, small, time),
 html body :is(.cic-footer-text, .aw-btn, .asm-vacio) {
   text-align: left;
   text-align-last: auto;

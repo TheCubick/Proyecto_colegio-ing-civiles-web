@@ -95,19 +95,16 @@ export default function MisionVision() {
           <h2 id="mv-compromisos-titulo" className="mv-section-title">
             Compromisos ante la Profesión y Código de Ética
           </h2>
-          <ol className="mv-compromisos">
-            {compromisos.map(({ icono: Icono, texto }, i) => (
+          <ul className="mv-compromisos">
+            {compromisos.map(({ icono: Icono, texto }) => (
               <li className="mv-card mv-compromiso" key={texto}>
-                <span className="mv-compromiso-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span className="mv-card-icon">
                   <Icono size={22} aria-hidden="true" />
                 </span>
                 <p>{texto}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
