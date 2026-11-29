@@ -36,7 +36,6 @@ export default function CatalogoServicios() {
       <div className="cs-container">
         <EncabezadoSeccion
           id="cs-titulo"
-          etiqueta="Trámites y servicios"
           titulo="Trámites y Servicios Especializados"
           subtitulo="Todo lo que el Colegio gestiona y ofrece, en un solo lugar. Elige una opción para ver requisitos y contacto."
         />

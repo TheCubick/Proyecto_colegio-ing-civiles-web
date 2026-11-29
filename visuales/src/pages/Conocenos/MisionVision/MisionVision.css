@@ -57,22 +57,6 @@
   text-decoration: underline;
 }
 
-.mv-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(186, 42, 51, 0.55);
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .mv-hero h1 {
   margin: 0 0 14px;
   color: var(--mv-red);
@@ -308,28 +292,44 @@
   gap: 24px;
 }
 
+/* Estilo editorial: tarjeta plana de línea fina con filete rojo arriba; el ícono va suelto (sin recuadro
+   rosa) y título y texto a la izquierda. Antes: caja con sombra, ícono en cuadro rosa y todo centrado. */
 .mv-valor {
+  padding: 26px 26px 30px;
   border: 1px solid var(--mv-light);
-  border-bottom: 4px solid var(--mv-red);
-  text-align: center;
+  border-top: 3px solid var(--mv-red);
+  border-radius: 6px;
+  box-shadow: none;
+  text-align: left;
 }
 
 .mv-valor .mv-card-icon {
-  margin: 0 auto 16px;
+  width: auto;
+  height: auto;
+  margin: 0 0 16px;
+  border-radius: 0;
+  background: none;
+  color: var(--mv-red);
+}
+
+.mv-valor:hover .mv-card-icon {
+  background: none;
+  color: var(--mv-red);
 }
 
 .mv-valor h3 {
   margin: 0 0 8px;
-  color: var(--mv-red);
-  font-size: 1.35rem;
+  color: var(--mv-dark);
+  font-size: 1.3rem;
   font-weight: 800;
+  text-align: left;
 }
 
 .mv-valor p {
   margin: 0;
   font-size: var(--fs-parrafo);
   line-height: var(--lh-parrafo);
-  text-align: center;
+  text-align: left;
   text-wrap: pretty;
 }
 
@@ -573,15 +573,6 @@
   text-shadow: 1px 1px 3px rgb(56 54 55 / 80%);
 }
 
-.mv-page .mv-badge {
-  margin-bottom: 16px;
-  padding: 6px 14px;
-  background: rgb(255 255 255 / 12%);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(4px);
-}
-
 @media (max-width: 700px) {
   .mv-page .mv-hero {
     min-height: 620px;
@@ -615,7 +606,6 @@
 }
 
 .mv-breadcrumb.mv-hero-anim { animation-delay: 0.45s; }
-.mv-badge.mv-hero-anim { animation-delay: 0.6s; }
 .mv-hero h1.mv-hero-anim { animation-delay: 0.75s; }
 .mv-intro.mv-hero-anim { animation-delay: 1.2s; }
 

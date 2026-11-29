@@ -402,11 +402,9 @@ main :is(h1, h2, h3) {
 }
 
 /* Bloques centrados: centrados de verdad (sin justificar) */
-body :is(.red-card, .mv-valor) :is(p, h2, h3),
+body .red-card :is(p, h2, h3),
 .aw-header p,
 .mv-organigrama-figura figcaption,
-.asm-vacio p,
-.cc-cursos-vacio p,
 .ne-page p,
 .estado-error p {
   text-align: center;
@@ -427,10 +425,15 @@ body :is(.red-card, .mv-valor) :is(p, h2, h3),
    - NO se justifican: títulos (h1-h4), botones, etiquetas y números sueltos (span),
      pies de foto y estados vacíos/errores (centrados), ni las listas de navegación y de
      datos de contacto (líneas cortas con ícono).
+   - Tampoco los títulos y frases cortas DENTRO de tarjetas, menús laterales y columnas angostas
+     (lista `:not(…)` de abajo y bloque «A la izquierda»): en 200-330 px de ancho el justificado
+     abre huecos entre palabras. Para sumar otra tarjeta basta agregar su contenedor a ambas listas.
+     El :not() usa :where() a propósito: así no suma especificidad y esta regla sigue sin pisar
+     a las otras reglas !important de alineación (listas de contacto, menús, estados vacíos).
    - Fuera de alcance a propósito: el panel /admin (interfaz interna, no es texto de lectura).
    ========================================================= */
-html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, li, dd, blockquote),
-html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(.cs-card-texto, .cn-card-texto, .ae-texto) {
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, li, dd, blockquote):not(:where(.cards-grid, .cs-grid, .cn-grid, .mv-valores-grid, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) *, :where(.cic-footer-text, .asm-vacio)),
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) .ae-texto {
   text-align: justify !important;
   text-align-last: left !important;
   hyphens: none !important;
@@ -448,9 +451,9 @@ html body main :is(.td-paso-tarjeta p, .rtec-lista-cuerpo p, .rtec-sublista li) 
   overflow-wrap: break-word;
 }
 
-/* Lo mismo en las introducciones «¿Qué es…?» / «¿En qué consiste…?», pero solo en celular (en escritorio la columna es ancha). */
+/* Lo mismo en las introducciones «¿Qué es…?» / «¿En qué consiste…?» en las tarjetas de Beneficio a la Sociedad y en el texto de los artículos de Estatutos, pero solo en celular (en escritorio la columna es ancha). */
 @media (max-width: 600px) {
-  html body main :is(.tr-text p, .sv-card-cuerpo p) {
+  html body main :is(.tr-text p, .sv-card-cuerpo p, .ob-card p, .ae-parrafo, .ae-texto) {
     hyphens: auto !important;
     -webkit-hyphens: auto !important;
     hyphenate-limit-chars: 7 3 3;
@@ -458,11 +461,22 @@ html body main :is(.td-paso-tarjeta p, .rtec-lista-cuerpo p, .rtec-sublista li) 
   }
 }
 
-/* Excepciones: estados vacíos, errores y pies de foto, centrados */
-html body main :is(.asm-vacio, .cc-cursos-vacio, .ne-page, .estado-error) :is(p, li),
+/* Excepciones: estados vacíos de página, errores y pies de foto, centrados
+   (los avisos de «sin cursos» y «sin asambleas» son franjas discretas a la izquierda, ver su CSS) */
+html body main :is(.ne-page, .estado-error) :is(p, li),
 html body main figcaption {
   text-align: center !important;
   text-align-last: auto !important;
+}
+
+/* A la izquierda: títulos y frases cortas de tarjetas, índice de Estatutos, requisitos del pop-up,
+   texto sobre el carrusel y párrafo de marca del pie (mismo listado que el :not() de arriba;
+   las tarjetas rojas de Inicio, .cards-grid, siguen centradas por su propia regla). */
+html body :is(.cs-grid, .cn-grid, .mv-valores-grid, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) :is(p, li, dd, span, a, h2, h3, h4, strong, small, time),
+html body :is(.cic-footer-text, .aw-btn, .asm-vacio) {
+  text-align: left;
+  text-align-last: auto;
+  hyphens: none;
 }
 
 /* Menús de navegación y filas de contacto (líneas cortas con ícono): a la izquierda */
@@ -747,7 +761,7 @@ body :is(.tr-cta-box, .sv-cta-box) :is(.tr-btn, .sv-btn):focus-visible {
    ========================================================= */
 @media (max-width: 768px) {
   html body :is(.bc-arrow, .hero-eyebrow, .hero-siglas, .hero-cta--cristal, .ea-indice,
-      .tr-page .tr-hero--video .tr-badge, .mv-page .mv-badge, .vf-control,
+      .vf-control,
       .hd-drawer-overlay, .hd-modal-overlay),
   html body :is(.mc-modal, .cc-insc)::backdrop {
     -webkit-backdrop-filter: none !important;
@@ -756,9 +770,7 @@ body :is(.tr-cta-box, .sv-cta-box) :is(.tr-btn, .sv-btn):focus-visible {
 
   html body .bc-arrow { background: rgba(56, 54, 55, 0.6) !important; }
   html body .hero-eyebrow,
-  html body .hero-cta--cristal,
-  html body .tr-page .tr-hero--video .tr-badge,
-  html body .mv-page .mv-badge { background: rgba(56, 54, 55, 0.4) !important; }
+  html body .hero-cta--cristal { background: rgba(56, 54, 55, 0.4) !important; }
   html body .hero-siglas { background: rgba(56, 54, 55, 0.55) !important; }
   html body .ea-indice { background: #fff !important; }
   html body .vf-control { background: rgba(56, 54, 55, 0.8) !important; }
@@ -903,11 +915,10 @@ body :is(.tr-cta-box, .sv-cta-box) :is(.tr-btn, .sv-btn):focus-visible {
   }
 
   /* Ícono que se llena de rojo, como en las tarjetas de Inicio */
-  html body :is(.ob-icono, .ss-resumen-icono, .td-funcion-icono, .com-card-icon, .sv-oficiales-lista svg) {
+  html body :is(.ss-resumen-icono, .td-funcion-icono, .com-card-icon, .sv-oficiales-lista svg) {
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  html body .ob-card:hover .ob-icono,
   html body .ss-resumen-card:hover .ss-resumen-icono,
   html body .td-funcion:hover .td-funcion-icono,
   html body .com-card:hover .com-card-icon {

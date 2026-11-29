@@ -257,15 +257,14 @@ export default function CursosCapacitacion() {
             </div>
           ) : (
             <div className="cc-cursos-vacio">
-              <span className="cc-cursos-vacio-icono" aria-hidden="true">
-                <GraduationCap size={36} />
-              </span>
-              <h3>No hay cursos programados por el momento</h3>
-              <p>
-                Las convocatorias e inscripciones a cursos se gestionan de forma presencial en las
-                oficinas del Colegio. Consulta esta sección próximamente o comunícate con nosotros.
-              </p>
-              <button type="button" className="cc-btn" onClick={() => setContactoAbierto(true)}>
+              <div className="cc-cursos-vacio-texto">
+                <h3>No hay cursos programados por el momento</h3>
+                <p>
+                  Las convocatorias e inscripciones a cursos se gestionan de forma presencial en las
+                  oficinas del Colegio. Consulta esta sección próximamente o comunícate con nosotros.
+                </p>
+              </div>
+              <button type="button" className="cc-btn cc-btn-outline" onClick={() => setContactoAbierto(true)}>
                 <MapPin size={18} aria-hidden="true" />
                 Ver ubicación y contacto
               </button>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, HandHeart, Landmark, ShieldCheck } from "lucide-react";
+import { ArrowRight, HandHeart, ShieldCheck } from "lucide-react";
 import { compromisos, enlaces, pilares, valores } from "../../../data/misionVision";
 import { hayServicioSocial, servicioSocial } from "../../../data/servicioSocial";
 import Migas from "../../../components/ui/Migas/Migas";
@@ -21,10 +21,6 @@ export default function MisionVision() {
         <div className="mv-hero-overlay" aria-hidden="true" />
         <div className="mv-container">
           <Migas className="mv-breadcrumb mv-hero-anim" />
-          <span className="mv-badge mv-hero-anim">
-            <Landmark size={16} aria-hidden="true" />
-            Conócenos
-          </span>
           <h1 className="mv-hero-anim">Misión y Visión</h1>
           <span className="mv-hero-divider mv-hero-anim" aria-hidden="true" />
           <p className="mv-intro mv-hero-anim">

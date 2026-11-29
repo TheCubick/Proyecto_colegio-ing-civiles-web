@@ -66,14 +66,16 @@
   transform: scale(1);
 }
 
-/* Degradado suave solo detrás del texto: se lee bien sin apagar la fotografía */
+/* Degradado detrás del texto: más sólido hasta donde termina el bloque de texto (≈ 56 % del ancho)
+   para que el texto blanco se lea sobre fotos claras (cielo, fachadas, mantas) también mientras
+   se cruzan dos diapositivas; la fotografía sigue viéndose a la derecha. */
 .bc-slide::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(56, 54, 55, 0.82) 0%, rgba(56, 54, 55, 0.62) 28%, rgba(56, 54, 55, 0.28) 50%, rgba(56, 54, 55, 0.06) 68%, transparent 80%),
-    linear-gradient(0deg, rgba(56, 54, 55, 0.45) 0%, rgba(56, 54, 55, 0.12) 22%, transparent 40%);
+    linear-gradient(90deg, rgba(56, 54, 55, 0.92) 0%, rgba(56, 54, 55, 0.84) 30%, rgba(56, 54, 55, 0.62) 50%, rgba(56, 54, 55, 0.26) 66%, rgba(56, 54, 55, 0.06) 80%, transparent 90%),
+    linear-gradient(0deg, rgba(56, 54, 55, 0.55) 0%, rgba(56, 54, 55, 0.16) 24%, transparent 42%);
   pointer-events: none;
 }
 
@@ -121,7 +123,7 @@
   font-size: clamp(1.4rem, 3.4cqw, 2.5rem);
   font-weight: 800;
   line-height: 1.12;
-  text-shadow: 0 2px 14px rgba(56, 54, 55, 0.5);
+  text-shadow: 0 2px 14px rgba(56, 54, 55, 0.75), 0 1px 2px rgba(56, 54, 55, 0.6);
 }
 
 /* Línea roja bajo el título */
@@ -140,7 +142,7 @@
   margin: 0 0 22px;
   font-size: clamp(0.95rem, 1.45cqw, 1.05rem); /* Actualizado de clamp(0.88rem, 1.45cqw, 1.05rem) a un mínimo de 0.95rem */
   line-height: 1.6;
-  text-shadow: 0 1px 8px rgba(56, 54, 55, 0.55);
+  text-shadow: 0 1px 8px rgba(56, 54, 55, 0.8), 0 0 2px rgba(56, 54, 55, 0.6);
 }
 
 .bc-slide-link {

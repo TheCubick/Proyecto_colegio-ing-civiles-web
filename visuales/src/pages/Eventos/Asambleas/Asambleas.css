@@ -226,12 +226,24 @@
   display: none;
 }
 
+/* Sin asambleas publicadas: aviso discreto en una franja, no un bloque grande vacío */
 .asm-vacio {
-  padding: 48px 24px;
-  border-radius: 16px;
+  margin: 0;
+  padding: var(--esp-4) var(--esp-5);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--asm-red);
+  border-radius: 6px;
   background: #fff;
   color: var(--asm-text);
-  text-align: center;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+/* Y la sección que lo contiene se encoge con él */
+.asm-listado:has(.asm-vacio) {
+  padding-top: 32px;
+  padding-bottom: 40px;
 }
 
 /* Asamblea sin fotos: el texto ocupa todo el ancho (no deja media tarjeta vacía) */

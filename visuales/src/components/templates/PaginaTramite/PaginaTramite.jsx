@@ -35,10 +35,6 @@ export default function PaginaTramite({ datos }) {
         )}
         <div className="tr-container">
           <Migas className={`tr-breadcrumb${anim}`} />
-          <span className={`tr-badge${anim}`}>
-            <Icono size={16} aria-hidden="true" />
-            Trámites
-          </span>
           <h1 className={anim.trim() || undefined}>{titulo}</h1>
           {video && <span className="tr-hero-divider tr-hero-anim" aria-hidden="true" />}
           <p className={`tr-intro${anim}`}>{intro}</p>

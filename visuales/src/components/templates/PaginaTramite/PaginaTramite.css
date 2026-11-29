@@ -51,21 +51,6 @@
   text-decoration: underline;
 }
 
-.tr-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(186, 42, 51, 0.1);
-  color: var(--tr-red);
-  font-size: 0.95rem; /* Actualizado de 0.8rem a 0.95rem (etiqueta) */
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .tr-hero h1 {
   margin: 0 0 14px;
   color: var(--tr-red);
@@ -447,12 +432,6 @@
   color: #fff;
 }
 
-.tr-hero--video .tr-badge {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(186, 42, 51, 0.55);
-  color: #fff;
-}
-
 .tr-hero-video,
 .tr-hero-overlay {
   position: absolute;
@@ -509,15 +488,6 @@
   text-shadow: 1px 1px 3px rgb(56 54 55 / 80%);
 }
 
-.tr-page .tr-hero--video .tr-badge {
-  margin-bottom: 16px;
-  padding: 6px 14px;
-  background: rgb(255 255 255 / 12%);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(4px);
-}
-
 @media (max-width: 700px) {
   .tr-page .tr-hero--video {
     min-height: 620px;
@@ -551,7 +521,6 @@
 }
 
 .tr-breadcrumb.tr-hero-anim { animation-delay: 0.45s; }
-.tr-badge.tr-hero-anim { animation-delay: 0.6s; }
 .tr-hero h1.tr-hero-anim { animation-delay: 0.75s; }
 .tr-intro.tr-hero-anim { animation-delay: 1.2s; }
 

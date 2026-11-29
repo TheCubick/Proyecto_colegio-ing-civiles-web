@@ -30,7 +30,6 @@ export default function UltimasNoticias() {
       <div className="un-container">
         <EncabezadoSeccion
           id="un-titulo"
-          etiqueta="Noticias"
           titulo="Últimas Noticias del Colegio"
           subtitulo="Lo más reciente de la vida gremial, la capacitación y la representación del Colegio."
           enlace={{ to: RUTA_NOTICIAS, texto: "Ver todas las noticias y eventos" }}

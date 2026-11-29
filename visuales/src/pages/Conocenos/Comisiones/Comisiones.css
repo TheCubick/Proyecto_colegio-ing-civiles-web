@@ -73,21 +73,6 @@
   text-decoration: underline;
 }
 
-.com-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(186, 42, 51, 0.1);
-  color: var(--com-red);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .com-hero h1 {
   margin: 0 0 14px;
   color: var(--com-red);
@@ -127,20 +112,6 @@
   inset: 0 0 auto;
   height: 5px;
   background: linear-gradient(90deg, var(--com-red), var(--com-red-dark));
-}
-
-/* Número editorial grande y tenue en la esquina */
-.com-card-num {
-  position: absolute;
-  top: 12px;
-  right: 18px;
-  color: rgba(186, 42, 51, 0.12);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  font-size: 3.2rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  pointer-events: none;
 }
 
 /* Solo las tarjetas con enlace reaccionan al mouse (no fingir que todo es clicable) */

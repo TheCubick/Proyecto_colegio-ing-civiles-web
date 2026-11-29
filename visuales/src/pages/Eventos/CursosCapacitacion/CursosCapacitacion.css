@@ -219,52 +219,61 @@
   box-shadow: none;
 }
 
-/* Sin cursos publicados: tarjeta institucional centrada */
+/* Sin cursos publicados: aviso discreto en una franja (texto a la izquierda, acción a la derecha).
+   Antes era una tarjeta alta y centrada con ícono grande que parecía el contenido principal. */
 .cc-cursos-vacio {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 44px 32px 40px;
+  justify-content: space-between;
+  gap: var(--esp-3) var(--esp-5);
+  padding: var(--esp-4) var(--esp-5);
   border: 1px solid var(--cc-light);
-  border-top: 5px solid var(--cc-red);
-  border-radius: 16px;
+  border-left: 3px solid var(--cc-red);
+  border-radius: 6px;
   background: #fff;
-  box-shadow: 0 10px 30px rgba(56, 54, 55, 0.08);
-  text-align: center;
 }
 
-.cc-cursos-vacio-icono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  background: var(--cc-light);
-  color: var(--cc-red);
+.cc-cursos-vacio-texto {
+  flex: 1 1 340px;
+  min-width: 0;
 }
 
 .cc-cursos-vacio h3 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--esp-1);
   color: var(--cc-dark);
-  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  font-size: 1.1rem;
   line-height: 1.3;
 }
 
 .cc-cursos-vacio p {
-  max-width: 52ch;
-  margin: 0 0 24px;
+  max-width: 86ch;
+  margin: 0;
   color: var(--color-texto-suave);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
+/* Acción secundaria (contorno): no compite con el contenido principal de la página */
 .cc-cursos-vacio .cc-btn {
-  align-self: center;
+  flex: 0 0 auto;
   margin-top: 0;
+  padding: 10px 18px;
+  border: 2px solid var(--cc-red);
+  background: transparent;
+  color: var(--cc-red);
+}
+
+.cc-cursos-vacio .cc-btn:hover {
+  border-color: var(--cc-red-dark);
+  background: rgba(186, 42, 51, 0.08);
+  color: var(--cc-red-dark);
+  box-shadow: none;
+}
+
+/* Con el aviso discreto la sección no necesita tanto aire arriba y abajo */
+.cc-cursos:has(.cc-cursos-vacio) {
+  padding: 3rem 0 2.5rem;
 }
 
 /* ---------- Muro de noticias ---------- */

@@ -1,4 +1,4 @@
-import { CheckCircle2, Download, HandHeart, HeartHandshake } from "lucide-react";
+import { CheckCircle2, Download, HandHeart } from "lucide-react";
 import Migas from "../../ui/Migas/Migas";
 import ArticuloEstatuto from "../../ui/ArticuloEstatuto/ArticuloEstatuto";
 import CuerpoEstatutos from "./CuerpoEstatutos";
@@ -38,10 +38,6 @@ export default function PaginaInformativa({ datos }) {
       <section className="pi-hero decor-plano">
         <div className="pi-container">
           <Migas className="pi-breadcrumb" />
-          <span className="pi-badge">
-            <HeartHandshake size={16} aria-hidden="true" />
-            Conócenos
-          </span>
           <h1>{titulo}</h1>
           {subtitulo && <p className="pi-subtitulo">{subtitulo}</p>}
         </div>

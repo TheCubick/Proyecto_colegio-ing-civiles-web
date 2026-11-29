@@ -62,24 +62,9 @@
 
 .hd-modal-banner {
   flex-shrink: 0;
-  padding: 24px 28px 22px;
+  padding: 22px 28px 20px;
   background: linear-gradient(135deg, var(--hd-red) 0%, var(--hd-red-dark) 100%);
   color: #fff;
-}
-
-.hd-modal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .hd-modal-heading {
@@ -176,9 +161,12 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  padding: 24px 28px;
+  padding: 24px 28px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Al enfocar un enlace o botón con el teclado (correo, «Copiar»…), el navegador lo deja
+     por encima del pie fijo en vez de esconderlo detrás (WCAG 2.2: foco no oculto). */
+  scroll-padding-bottom: 104px;
 }
 
 .hd-panel-intro {
@@ -596,9 +584,27 @@
 /* ---------- Pestaña 2: costos en 3 tarjetas comparativas ---------- */
 .hd-costos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--esp-4);
   align-items: start;
+}
+
+/* Tres grupos de alturas muy distintas (3, 2 y 6 filas): en 3 columnas quedaban huecos enormes bajo
+   los cortos. Los dos primeros se apilan a la izquierda y «Cartas y Sellos» ocupa la derecha. */
+.hd-costo:nth-child(3):last-child {
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+}
+
+/* Sus filas se reparten para llegar al borde inferior de la columna de al lado (sin hueco blanco) */
+.hd-costo:nth-child(3):last-child .hd-costo-filas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .hd-costo {
@@ -648,7 +654,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--esp-3);
-  padding: var(--esp-3) 0;
+  padding: 10px 0;
   border-bottom: 1px dashed var(--color-borde);
 }
 
@@ -676,6 +682,15 @@
   .hd-costos {
     grid-template-columns: 1fr;
   }
+
+  .hd-costo:nth-child(3):last-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .hd-costo:nth-child(3):last-child .hd-costo-filas {
+    display: block;
+  }
 }
 
 /* Pie del pop-up: vive DENTRO de .hd-modal-body (mismo scroll que el contenido) y se queda
@@ -687,9 +702,10 @@
   display: flex;
   justify-content: center;
   margin-top: 20px;
-  padding: 14px 0 4px;
+  padding: 10px 0 12px;
   border-top: 1px solid var(--hd-light);
   background: #fff;
+  box-shadow: 0 -14px 14px -6px #fff;
 }
 
 .hd-modal-footer .hd-btn {
@@ -716,11 +732,6 @@
     padding: 16px 18px 14px;
   }
 
-  .hd-modal-badge {
-    margin-bottom: 8px;
-    padding: 3px 10px;
-  }
-
   .hd-modal-heading {
     gap: 12px;
     padding-right: 28px;
@@ -735,9 +746,15 @@
     font-size: 1.15rem;
   }
 
+  .hd-modal-body {
+    padding-bottom: var(--esp-5);
+  }
+
   .hd-modal-footer {
     position: static;
     margin-top: 16px;
+    padding-bottom: 4px;
+    box-shadow: none;
   }
 }
 
@@ -760,10 +777,6 @@
 
   .hd-modal-banner {
     padding: 18px 20px;
-  }
-
-  .hd-modal-badge {
-    margin-bottom: 10px;
   }
 
   .hd-modal-icon {

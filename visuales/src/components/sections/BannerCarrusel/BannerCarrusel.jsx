@@ -31,7 +31,6 @@ export default function BannerCarrusel() {
       <div className="bc-container">
         <EncabezadoSeccion
           id="bc-titulo"
-          etiqueta="Galería"
           titulo="Actividades del Colegio"
           subtitulo="Promoviendo la capacitación permanente y la representación del gremio."
           enlace={{ to: "/eventos/cursos-y-capacitacion", texto: "Ver noticias y eventos" }}

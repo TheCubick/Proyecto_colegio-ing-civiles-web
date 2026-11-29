@@ -16,7 +16,6 @@ import {
   MessageCircle,
   Pin,
   Receipt,
-  Sparkles,
   UserPlus,
   Wallet,
   X,
@@ -302,10 +301,6 @@ function Contenido({ onCerrar }) {
       </button>
 
       <div className="hd-modal-banner">
-        <span className="hd-modal-badge">
-          <Sparkles size={14} aria-hidden="true" />
-          Únete al gremio
-        </span>
         <div className="hd-modal-heading">
           <span className="hd-modal-icon">
             <UserPlus size={28} aria-hidden="true" />

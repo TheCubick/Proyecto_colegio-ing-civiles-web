@@ -23,7 +23,6 @@ export default function ConoceColegio() {
       <div className="cn-container">
         <EncabezadoSeccion
           id="cn-titulo"
-          etiqueta="Conócenos"
           titulo="Conoce el Colegio y su Marco Institucional"
           subtitulo="Quiénes somos, cómo nos organizamos y los compromisos que asumimos con la sociedad."
         />

@@ -1,116 +1,69 @@
 /* =========================================================
-   /conocenos/beneficio-social: cuadrícula de objetivos (Art. 9°)
+   /conocenos/beneficio-social: cuadrícula editorial de objetivos (Art. 9°)
+   Dos columnas en escritorio y una en celular. Tarjetas planas de línea fina con filete rojo
+   superior (sin cajas rosas, sin píldoras ni sombras pesadas): el número del inciso es lo que
+   jerarquiza, el ícono solo acompaña en gris.
    ========================================================= */
-.ob-cabecera {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-4);
-  margin-bottom: var(--esp-6);
-}
-
-.ob-sello {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--color-rojo), var(--color-rojo-oscuro));
-  box-shadow: 0 10px 22px rgba(186, 42, 51, 0.3);
-  color: var(--color-blanco);
-}
-
-.ob-cabecera .ob-articulo {
-  margin: 0;
-  color: var(--color-rojo);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.ob-cabecera h2 {
-  margin: 0;
-  color: var(--color-gris-oscuro);
-  font-family: "Montserrat", "Segoe UI", sans-serif;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
+/* Columnas (no filas de una cuadrícula): cada tarjeta mide lo que mide su texto y las dos columnas se
+   equilibran solas, así la 9.5 (larga) ya no estira a su vecina ni deja huecos blancos. El orden
+   de lectura es 9.1-9.4 a la izquierda y 9.5-9.8 a la derecha. */
 .ob-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--esp-5);
+  columns: 2;
+  column-gap: var(--esp-5);
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: none;
 }
 
 .ob-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--esp-4);
-  padding: var(--esp-5);
-  overflow: hidden;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-5);
+  break-inside: avoid;
+  padding: var(--esp-5) var(--esp-6) var(--esp-6);
   border: 1px solid var(--color-borde);
-  border-radius: 20px;
+  border-top: 3px solid var(--color-rojo);
+  border-radius: 6px;
   background: var(--color-blanco);
-  box-shadow: 0 1px 2px rgba(56, 54, 55, 0.05), 0 10px 28px rgba(56, 54, 55, 0.08);
-}
-
-/* Filete inferior que crece: acento sin sugerir que la tarjeta es un enlace */
-.ob-card::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-rojo), var(--color-rojo-oscuro));
 }
 
 .ob-card-top {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--esp-3);
+  padding-bottom: var(--esp-3);
+  border-bottom: 1px solid var(--color-borde);
 }
 
+/* El ícono acompaña, no protagoniza: línea fina en gris oscuro, sin recuadro */
 .ob-icono {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--color-rojo-suave);
+  flex-shrink: 0;
+  align-self: center;
+  color: var(--color-gris-oscuro);
+  opacity: 0.6;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.ob-card:hover .ob-icono {
   color: var(--color-rojo);
+  opacity: 1;
 }
 
 .ob-num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 52px;
-  height: 34px;
-  padding: 0 var(--esp-3);
-  border-radius: var(--radio-pildora);
-  background: var(--color-rojo);
-  color: var(--color-blanco);
+  color: var(--color-rojo);
   font-family: "Montserrat", "Segoe UI", sans-serif;
-  font-size: 0.95rem;
+  font-size: 1.5rem;
   font-weight: 800;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .ob-card p {
   margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.6;
-  text-align: left;
+  font-size: var(--fs-parrafo, 1.05rem);
+  line-height: 1.65;
   hyphens: none;
   text-wrap: pretty;
 }
@@ -123,18 +76,13 @@
   text-align: left;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 760px) {
   .ob-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .ob-grid {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 
-  .ob-cabecera {
-    align-items: flex-start;
+  .ob-card {
+    margin-bottom: var(--esp-4);
+    padding: var(--esp-4) var(--esp-4) var(--esp-5);
   }
 }
