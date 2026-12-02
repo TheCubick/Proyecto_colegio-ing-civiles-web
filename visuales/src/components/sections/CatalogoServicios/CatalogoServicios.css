@@ -204,6 +204,8 @@
   display: -webkit-box;
   overflow: hidden;
   color: var(--color-texto-suave);
+  max-height: calc(1.6em * 3); /* 3 líneas exactas: en iOS Safari no asoma media línea bajo el clamp */
+  padding: 0;
   font-size: 1rem;
   line-height: 1.6;
   text-align: left;
@@ -252,15 +254,6 @@
     padding: 0 16px;
   }
 
-  /* Todas las opciones a la vista (sin desplazamiento lateral que esconda alguna) */
-  .cs-filtros {
-    margin-bottom: var(--esp-5);
-  }
-
-  .cs-filtro {
-    padding: 0 var(--esp-4);
-  }
-
   .cs-card {
     padding: var(--esp-5);
   }
@@ -280,5 +273,36 @@
   .cs-card:hover .cs-card-icono,
   .cs-card:hover .cs-card-flecha {
     transform: none;
+  }
+}
+
+/* Celular (≤ 640 px): los 3 filtros en UNA fila compacta, sin íconos; si no caben, la fila se desliza
+   de lado (la tercera asoma cortada para avisarlo) en vez de apilarse en 3 filas altas. */
+@media (max-width: 640px) {
+  .cs-filtros {
+    flex-wrap: nowrap;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-5);
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cs-filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cs-filtro {
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 0 14px;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .cs-filtro svg {
+    display: none;
   }
 }

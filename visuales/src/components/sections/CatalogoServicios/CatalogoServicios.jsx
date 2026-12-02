@@ -59,7 +59,7 @@ export default function CatalogoServicios() {
                 initial={reducir ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 exit={reducir ? undefined : { opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.6, ease: CURVA, delay: reducir ? 0 : (i % 3) * 0.08 }}
               >
                 <Link to={ruta} className={`cs-card cs-card--${grupo === "Trámites" ? "tramite" : "servicio"}`}>

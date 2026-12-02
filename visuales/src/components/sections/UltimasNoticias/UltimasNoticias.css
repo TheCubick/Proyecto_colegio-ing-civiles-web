@@ -81,7 +81,7 @@
   }
 
   .un-grid.cc-page.grilla-movil-carrusel > .un-item {
-    flex: 0 0 82vw;
+    flex: 0 0 min(calc(100vw - 72px), 320px);
     max-width: 320px;
     min-width: 0;
     scroll-snap-align: start;

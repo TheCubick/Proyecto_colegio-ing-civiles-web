@@ -405,7 +405,9 @@
 .cc-card p {
   display: -webkit-box;
   margin: 0 0 18px;
+  padding: 0;
   overflow: hidden;
+  max-height: calc(1.6em * 4); /* 4 líneas exactas: en iOS Safari no asoma media línea bajo el clamp */
   font-size: 1rem;
   line-height: 1.6;
   -webkit-box-orient: vertical;

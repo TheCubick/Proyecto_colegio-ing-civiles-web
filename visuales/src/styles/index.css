@@ -155,8 +155,10 @@ button, input, textarea, select { font: inherit; }
     display: none;
   }
 
+  /* Ancho = pantalla − 72 px (16 de margen + 16 de hueco + ~40 de la siguiente tarjeta): en un iPhone SE
+     (375 px) asoman ~36 px de la tarjeta que sigue. Un porcentaje fijo (84-86 %) dejaría asomar menos. */
   .grilla-movil-carrusel.grilla-movil-carrusel > * {
-    flex: 0 0 82vw;
+    flex: 0 0 min(calc(100vw - 72px), 320px);
     max-width: 320px;
     scroll-snap-align: start;
   }
@@ -437,7 +439,7 @@ body .red-card :is(h2, h3),
    ========================================================= */
 html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, blockquote):not(:where(.ea-indice) *, :where(.hd-lateral-titulo, .ea-indice-titulo, .ea-indice-tema, .ne-codigo)),
 html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(li, dd):not(:where(.cards-grid, .cs-grid, .cn-grid, .ss-resumen, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) *),
-html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(.ae-texto, .cs-card-texto, .hd-requisitos li > span:last-child) {
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(.ae-texto, .cs-card-texto, .dc-detalle, .hd-requisitos li > span:last-child) {
   text-align: justify !important;
   text-align-last: left !important;
   hyphens: auto !important;

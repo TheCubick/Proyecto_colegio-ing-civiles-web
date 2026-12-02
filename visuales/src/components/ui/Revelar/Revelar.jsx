@@ -29,7 +29,9 @@ export default function Revelar({ as = "div", retraso = 0, children, ...resto })
     <Etiqueta
       initial={reducir ? false : { opacity: 0, y: esMovil() ? 12 : 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      // En celular basta con que asome un pedacito: las tarjetas de un carrusel horizontal que asoman por el borde
+      // deben verse (si esperaran al 20 % seguirían invisibles y no habría señal de que se puede deslizar).
+      viewport={{ once: true, amount: esMovil() ? "some" : 0.2 }}
       transition={{ duration: 0.7, ease: CURVA, delay: retraso }}
       {...resto}
     >

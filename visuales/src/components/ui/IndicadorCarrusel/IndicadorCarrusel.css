@@ -19,22 +19,36 @@
 .ic-puntos {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0;
 }
 
+/* El botón mide 24 × 32 px (área táctil, WCAG 2.5.8) y el punto que se ve es el ::before */
 .ic-punto {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 24px;
+  height: 32px;
   padding: 0;
   border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ic-punto::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
   border-radius: var(--radio-pildora);
   background: var(--color-gris-claro);
-  cursor: pointer;
+  transform: translate(-50%, -50%);
   transition: width var(--dur-media) var(--curva-estado), background var(--dur-media) var(--curva-estado);
 }
 
-.ic-punto.is-activo {
-  width: 22px;
+.ic-punto.is-activo::before {
+  width: 20px;
   background: var(--color-rojo);
 }
 
@@ -55,7 +69,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ic-punto {
+  .ic-punto::before {
     transition: none;
   }
 }
