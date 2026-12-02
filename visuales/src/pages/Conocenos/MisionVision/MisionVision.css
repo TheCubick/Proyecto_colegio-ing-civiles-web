@@ -477,6 +477,12 @@
     padding-top: 3rem;
   }
 
+  /* Compromisos: ícono arriba y texto a todo el ancho (justificado sin huecos enormes en ~230 px) */
+  .mv-compromiso {
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .mv-privacidad-box {
     flex-direction: column;
     padding: 24px 20px;

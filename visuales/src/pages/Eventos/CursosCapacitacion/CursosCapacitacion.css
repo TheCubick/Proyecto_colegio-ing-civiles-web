@@ -615,6 +615,24 @@
   line-height: 1.65;
 }
 
+/* «Copiar enlace»: acción secundaria bajo el texto, discreta y alineada a la izquierda */
+.cc-detalle-acciones {
+  display: flex;
+  justify-content: flex-start;
+  margin: 18px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cc-light);
+}
+
+.cc-detalle-acciones .cc-detalle-copiar {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-width: 1px;
+  border-color: rgba(56, 54, 55, 0.25);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .cc-detalle-pie {
   display: flex;
   grid-area: pie;
@@ -730,10 +748,6 @@
   .cc-detalle-centro {
     grid-column: 1 / -1;
     grid-row: 1;
-  }
-
-  .cc-detalle-copiar {
-    width: 100%;
   }
 }
 

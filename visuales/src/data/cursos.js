@@ -106,6 +106,6 @@ export const noticias = [
     id: 8,
     img: "/img/posts/8.webp",
     titulo: "Propuesta de sitio web por estudiantes",
-    texto: "Estudiantes de Informática de la Universidad Salazar presentaron una propuesta de sitio web para el CICTGZ. Una herramienta para difundir de manera ágil publicaciones y convocatorias.",
+    texto: "Estudiantes de Informática de la Universidad Salazar presentaron una propuesta de sitio web para el CICTGZ, una herramienta para difundir de manera ágil publicaciones y convocatorias.",
   },
 ];

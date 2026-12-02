@@ -402,7 +402,7 @@ main :is(h1, h2, h3) {
 }
 
 /* Bloques centrados: centrados de verdad (sin justificar) */
-body .red-card :is(p, h2, h3),
+body .red-card :is(h2, h3),
 .aw-header p,
 .mv-organigrama-figura figcaption,
 .ne-page p,
@@ -414,51 +414,43 @@ body .red-card :is(p, h2, h3),
 }
 
 /* =========================================================
-   TEXTO JUSTIFICADO EN TODO EL SITIO (sin partir palabras)
-   - Párrafos, listas y descripciones de las páginas, ventanas emergentes, menús y pie:
-     text-align: justify. La última línea queda a la izquierda (text-align-last).
-   - hyphens: none + word-break: normal: ninguna palabra se corta con guion («Di-rector»);
-     las palabras pasan completas a la línea siguiente. Solo los correos y enlaces muy largos
-     pueden partirse si de otro modo se saldrían de la pantalla (overflow-wrap).
+   TEXTO JUSTIFICADO EN TODO EL SITIO (con guionado)
+   - Párrafos, descripciones de tarjetas, introducciones de sección, listas, ventanas emergentes,
+     menús y pie: text-align: justify; la última línea queda a la izquierda (text-align-last).
+   - Guionado automático (hyphens: auto, necesita lang="es" en <html>, ya está): solo palabras de 7+ letras y
+     con mínimo 3 letras a cada lado del guion, para que las columnas angostas (tarjetas de ~280 px y celular)
+     no abran huecos entre palabras. Los correos y enlaces muy largos pueden partirse (overflow-wrap).
    - !important a propósito: cada componente trae sus propios «text-align: left/center» y
      «hyphens»; esta es la única regla de lectura y debe ganarles a todas.
-   - NO se justifican: títulos (h1-h4), botones, etiquetas y números sueltos (span),
-     pies de foto y estados vacíos/errores (centrados), ni las listas de navegación y de
-     datos de contacto (líneas cortas con ícono).
-   - Tampoco los títulos y frases cortas DENTRO de tarjetas, menús laterales y columnas angostas
-     (lista `:not(…)` de abajo y bloque «A la izquierda»): en 200-330 px de ancho el justificado
-     abre huecos entre palabras. Para sumar otra tarjeta basta agregar su contenedor a ambas listas.
-     El :not() usa :where() a propósito: así no suma especificidad y esta regla sigue sin pisar
+   - A la izquierda quedan: títulos (h1-h4), botones, etiquetas y números sueltos, los títulos DENTRO de
+     tarjetas y del pop-up (.hd-lateral-titulo), el índice de Estatutos (.ea-indice) y las listas de navegación
+     y de datos de contacto con ícono. Pies de foto y estados vacíos/errores van centrados.
+   - Los <li> que envuelven una tarjeta entera (catálogo, Conócenos, requisitos del pop-up…) NO se justifican
+     (lista `:not()` de abajo): justificarlos haría que el título de la tarjeta heredara el justificado y
+     se abriera entre palabras. Su texto de descripción se justifica por su propia clase (tercer selector).
+     Excepción: la frase de 1-2 líneas de las tarjetas de «Conoce el Colegio» (.cn-card-texto) va a la izquierda,
+     porque en ~220 px justificada deja un hueco enorme («Comisiones          y»).
+     Para sumar otra tarjeta de este tipo basta agregar su contenedor a la lista y su clase de texto al tercer selector.
+   - Los :not() usan :where() a propósito: así no suman especificidad y esta regla sigue sin pisar
      a las otras reglas !important de alineación (listas de contacto, menús, estados vacíos).
    - Fuera de alcance a propósito: el panel /admin (interfaz interna, no es texto de lectura).
    ========================================================= */
-html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, li, dd, blockquote):not(:where(.cards-grid, .cs-grid, .cn-grid, .mv-valores-grid, .mv-compromisos, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) *, :where(.cic-footer-text, .asm-vacio)),
-html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) .ae-texto {
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(p, blockquote):not(:where(.ea-indice) *, :where(.hd-lateral-titulo, .ea-indice-titulo, .ea-indice-tema, .ne-codigo)),
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(li, dd):not(:where(.cards-grid, .cs-grid, .cn-grid, .ss-resumen, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) *),
+html body :is(main, footer, .hd-modal, .mc-modal, .hd-drawer, .hd-menu) :is(.ae-texto, .cs-card-texto, .hd-requisitos li > span:last-child) {
   text-align: justify !important;
   text-align-last: left !important;
-  hyphens: none !important;
-  word-break: normal;
-}
-
-/* Columnas angostas con texto justificado (las 3 tarjetas de «¿Cómo contratar…?» y el checklist de la
-   carta RTEC): ahí sí se permite partir con guion para que no se abran huecos entre palabras.
-   Necesita lang="es" en <html> (ya está). El límite evita cortes feos: palabras de 7+ letras y
-   mínimo 3 letras a cada lado del guion. Mayor especificidad que el bloque de arriba. */
-html body main :is(.td-paso-tarjeta p, .rtec-lista-cuerpo p, .rtec-sublista li) {
   hyphens: auto !important;
   -webkit-hyphens: auto !important;
   hyphenate-limit-chars: 7 3 3;
   overflow-wrap: break-word;
+  word-break: normal;
 }
 
-/* Lo mismo en las introducciones «¿Qué es…?» / «¿En qué consiste…?» en las tarjetas de Beneficio a la Sociedad y en el texto de los artículos de Estatutos, pero solo en celular (en escritorio la columna es ancha). */
-@media (max-width: 600px) {
-  html body main :is(.tr-text p, .sv-card-cuerpo p, .ob-card p, .ae-parrafo, .ae-texto) {
-    hyphens: auto !important;
-    -webkit-hyphens: auto !important;
-    hyphenate-limit-chars: 7 3 3;
-    overflow-wrap: break-word;
-  }
+/* Tarjetas rojas de Inicio: el párrafo se justifica como el resto; el título y el ícono quedan centrados,
+   así que su última línea también va centrada. */
+html body .red-card p {
+  text-align-last: center !important;
 }
 
 /* Excepciones: estados vacíos de página, errores y pies de foto, centrados
@@ -469,11 +461,11 @@ html body main figcaption {
   text-align-last: auto !important;
 }
 
-/* A la izquierda: títulos y frases cortas de tarjetas, índice de Estatutos, requisitos del pop-up,
-   texto sobre el carrusel y párrafo de marca del pie (mismo listado que el :not() de arriba;
-   las tarjetas rojas de Inicio, .cards-grid, siguen centradas por su propia regla). */
-html body :is(.cs-grid, .cn-grid, .mv-valores-grid, .mv-compromisos, .com-grid, .sv-features-grid, .ss-resumen, .cc-card, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) :is(p, li, dd, span, a, h2, h3, h4, strong, small, time),
-html body :is(.cic-footer-text, .aw-btn, .asm-vacio) {
+/* A la izquierda: títulos y etiquetas dentro de tarjetas, índice de Estatutos y requisitos del pop-up
+   (mismo listado que el :not() de li de arriba; las tarjetas rojas de Inicio, .cards-grid, siguen
+   centradas por su propia regla). Los textos de descripción NO van aquí: se justifican arriba. */
+html body :is(.cs-grid, .cn-grid, .ss-resumen, .ea-indice, .hd-requisitos, .hd-req-lateral, .bc-slide-text, .cc-cursos-vacio, .es-textos) :is(li, dd, span, a, h2, h3, h4, strong, small, time),
+html body :is(.aw-btn) {
   text-align: left;
   text-align-last: auto;
   hyphens: none;

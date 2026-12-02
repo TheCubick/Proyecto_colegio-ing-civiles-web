@@ -127,7 +127,8 @@ function BotonCopiar({ onCopiar }) {
 
 /*
   Contenido de la ventana de una noticia: foto a la izquierda (completa, sin recortar, sea vertical
-  u horizontal) y texto a la derecha; abajo, «Anterior», «Copiar enlace» y «Siguiente».
+  u horizontal) y texto a la derecha; abajo, solo la navegación: «Anterior», «1 de N» y «Siguiente».
+  «Copiar enlace» va debajo del texto, como acción secundaria de la noticia (no es parte de la paginación).
   En pantallas angostas todo va en una columna (reglas @container de CursosCapacitacion.css).
 */
 export function DetalleNoticia({ post, onCerrar, onAnterior, onSiguiente, onCopiar, posicion, tituloId = "cc-modal-titulo" }) {
@@ -157,6 +158,9 @@ export function DetalleNoticia({ post, onCerrar, onAnterior, onSiguiente, onCopi
           {parrafos.map((parrafo, i) => (
             <p key={i}>{parrafo}</p>
           ))}
+          <div className="cc-detalle-acciones">
+            <BotonCopiar key={post.id} onCopiar={onCopiar} />
+          </div>
         </div>
 
         <footer className="cc-detalle-pie">
@@ -166,7 +170,6 @@ export function DetalleNoticia({ post, onCerrar, onAnterior, onSiguiente, onCopi
           </button>
           <div className="cc-detalle-centro">
             {posicion && <span className="cc-detalle-posicion">{posicion}</span>}
-            <BotonCopiar key={post.id} onCopiar={onCopiar} />
           </div>
           <button type="button" className="cc-detalle-nav cc-detalle-nav--siguiente" onClick={onSiguiente} disabled={!onSiguiente}>
             Siguiente
